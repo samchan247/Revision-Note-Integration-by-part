@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKAL &amp; HKDSE Mathematics (M2) Interactive E-Book: Integration by Parts (1997–2026 Complete Edition)</title>
+
+  <!-- Google Fonts: Inter, JetBrains Mono, STIX Two Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            math: ['STIX Two Text', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- MathJax 3 Configuration & SVG Renderer (MathType / LaTeX Standard) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        packages: {'[+]': ['ams', 'noerrors', 'noundefined']}
+      },
+      svg: {
+        fontCache: 'global'
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- Strict CSS Rules for MathJax SVG Compatibility & Textbook Polish -->
+  <style>
+    mjx-container {
+      display: inline-block !important;
+      margin: 0 0.08em !important;
+      vertical-align: middle;
+    }
+    mjx-container[display="true"] {
+      display: block !important;
+      margin: 0.85rem auto !important;
+      text-align: center !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.2rem 0;
+    }
+    mjx-container svg {
+      display: inline !important;
+      max-width: none !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.65);
+    }
+
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    input[type="range"] {
+      accent-color: #4f46e5;
+    }
+    .dark input[type="range"] {
+      accent-color: #818cf8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
+
+  <!-- Sticky Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-200/70 dark:bg-slate-800/70">
+    <div id="readingProgress" class="h-full bg-gradient-to-r from-brand-500 via-sky-500 to-emerald-500 transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-1 z-40 mx-auto max-w-[1440px] px-3 sm:px-6">
+    <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide uppercase bg-brand-600 text-white shadow-sm shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+          </svg>
+          HKDSE M2 Interactive E-Book
+        </span>
+        <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+          Integration by Parts ($\int u\,dv = uv - \int v\,du$) • LIATE, Tabular, Cyclic &amp; Reduction Formulae (1997–2026)
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="mobileTocBtn" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          Contents
+        </button>
+
+        <button id="themeToggleBtn" type="button" title="Toggle Dark/Light Mode" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hidden sm:inline">Dark</span>
+        </button>
+
+        <button id="exportHtmlBtn" type="button" title="Download Standalone HTML E-Book" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Export HTML</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout Container -->
+  <div class="mx-auto max-w-[1440px] px-3 sm:px-6 pt-5 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Sticky Sidebar: TOC + Formula Card + Live Score Tracker -->
+      <aside id="sidebarDrawer" class="hidden lg:block lg:col-span-3 lg:sticky lg:top-20 space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1">
+        <!-- Table of Contents -->
+        <nav id="sidebarNav" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">Table of Contents</span>
+            <span class="text-[11px] font-mono text-slate-400">M2 Calculus</span>
+          </div>
+          <ul class="space-y-1 text-xs font-medium">
+            <li><a href="#hero-cover" class="toc-link block px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cover &amp; M2 Syllabus Map</a></li>
+            <li>
+              <a href="#chapter-01" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 01: Core Theory &amp; LIATE</a>
+              <ul class="pl-3 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-800">
+                <li><a href="#sec-1-1" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">1.1 Product Rule &amp; IBP Formula</a></li>
+                <li><a href="#sec-1-2" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">1.2 LIATE Priority Hierarchy</a></li>
+                <li><a href="#sec-1-3" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">1.3 Repeated &amp; Tabular IBP</a></li>
+                <li><a href="#sec-1-4" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">1.4 Cyclic Integrals &amp; Reduction</a></li>
+                <li><a href="#sec-1-5" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">1.5 Definite IBP &amp; Area Geometry</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#chapter-02" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 02: 4 Labs + 12 Concept MCQs</a>
+              <ul class="pl-3 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-800">
+                <li><a href="#tool-2-1" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">2.1 Area Split Lab + 3 Concept MCQs</a></li>
+                <li><a href="#tool-2-2" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">2.2 Tabular DI Lab + 3 Concept MCQs</a></li>
+                <li><a href="#tool-2-3" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">2.3 Cyclic $e^{ax}\sin bx$ Lab + 3 MCQs</a></li>
+                <li><a href="#tool-2-4" class="toc-link block px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-brand-600">2.4 Reduction Formula Lab + 3 MCQs</a></li>
+              </ul>
+            </li>
+            <li><a href="#chapter-03" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 03: Graded Examples &amp; Exercises</a></li>
+            <li><a href="#chapter-04" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 04: Past Paper Conventional (1997–2026)</a></li>
+            <li><a href="#chapter-05" class="toc-link block px-2.5 py-1.5 rounded-lg font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ch 05: M2 Rapid Drill MCQs (1997–2026)</a></li>
+          </ul>
+        </nav>
+
+        <!-- Formula Reference Card -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-brand-50/80 to-sky-50/70 dark:from-slate-900 dark:to-slate-900 p-4 shadow-sm">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">M2 IBP Formula Sheet</h2>
+          </div>
+          <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-indigo-600 dark:text-indigo-400">Indefinite:</span>
+              $\int u\,dv = uv - \int v\,du$
+            </div>
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-emerald-600 dark:text-emerald-400">Definite:</span>
+              $\int_a^b u\,dv = \Big[uv\Big]_a^b - \int_a^b v\,du$
+            </div>
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-amber-600 dark:text-amber-400">LIATE Order ($u$):</span>
+              $\mathbf{L}\text{og} \succ \mathbf{I}\text{nv Trig} \succ \mathbf{A}\text{lg} \succ \mathbf{T}\text{rig} \succ \mathbf{E}\text{xp}$
+            </div>
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-rose-600 dark:text-rose-400">Cyclic Key:</span>
+              $\int e^{ax}\sin bx\,dx = \dfrac{e^{ax}(a\sin bx - b\cos bx)}{a^2+b^2} + C$
+            </div>
+            <div class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="font-semibold text-sky-600 dark:text-sky-400">Log Trick:</span>
+              $\int \ln x\,dx = x\ln x - x + C$ ($dv = 1\,dx$)
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive MCQ Score Tracker -->
+        <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Live Mastery Score</span>
+            <span id="globalPercentDisplay" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">0%</span>
+          </div>
+          <div class="flex items-baseline justify-between my-1">
+            <div id="globalScoreDisplay" class="text-2xl font-extrabold font-mono text-slate-900 dark:text-white">0 / 32</div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">12 Lab + 20 Past Drill</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-2">
+            <div id="globalScoreBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <button id="resetAllQuizzesBtn" type="button" class="mt-3 w-full py-1.5 px-3 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition">
+            Reset All Quiz Answers
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Textbook Content Stream -->
+      <main class="lg:col-span-9 space-y-12 min-w-0">
+
+        <!-- ===================================================================== -->
+        <!-- HERO COVER BANNER                                                     -->
+        <!-- ===================================================================== -->
+        <section id="hero-cover" class="relative overflow-hidden rounded-3xl border border-brand-200/70 dark:border-brand-900/60 bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+          <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#818cf8 1px, transparent 1px); background-size: 22px 22px;"></div>
+
+          <div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
+            <div class="xl:col-span-7 space-y-4">
+              <div class="inline-flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500/25 border border-brand-400/40 text-brand-200">
+                  HKDSE Extended Part Module 2 (Algebra &amp; Calculus)
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/20 border border-emerald-400/30 text-emerald-200">
+                  1997–2026 Full Archive (HKAL Pure / Applied + HKDSE M2)
+                </span>
+              </div>
+
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                Integration by Parts: <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-sky-300 to-emerald-300">LIATE Strategy, Tabular DI, Cyclic Integrals &amp; Reduction Formulae</span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Complete HKDSE M2 interactive textbook featuring <strong>4 dynamic calculus labs</strong> (each immediately followed by a <strong>3-MCQ Concept Check quiz</strong>), <strong>graded worked examples &amp; exercises</strong>, and a comprehensive <strong>1997–2026 HKAL &amp; HKDSE M2 Past-Paper Bank</strong> with step-by-step solutions and official-style marking schemes (`1M`, `1A`).
+              </p>
+
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <a href="#chapter-02" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-md transition">
+                  4 Labs + 12 Concept MCQs
+                </a>
+                <a href="#chapter-03" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition">
+                  Graded Examples &amp; Exercises
+                </a>
+                <a href="#chapter-04" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600/90 hover:bg-emerald-500 text-white shadow-md transition">
+                  1997–2026 M2 Past Papers
+                </a>
+              </div>
+            </div>
+
+            <!-- Decorative SVG Geometric Area Decomposition of Integration by Parts -->
+            <div class="xl:col-span-5">
+              <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4 backdrop-blur-sm shadow-inner">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                  <span>Geometric Proof: $\int u\,dv + \int v\,du = u_2 v_2 - u_1 v_1$</span>
+                  <span class="text-emerald-400">SVG Vector Proof</span>
+                </div>
+                <svg viewBox="0 0 420 230" class="w-full h-auto" aria-label="Geometric Area Proof of Integration by Parts">
+                  <!-- Axes -->
+                  <line x1="48" y1="192" x2="392" y2="192" stroke="#64748b" stroke-width="1.5" />
+                  <line x1="48" y1="20" x2="48" y2="192" stroke="#64748b" stroke-width="1.5" />
+                  <text x="392" y="208" fill="#94a3b8" font-size="11" font-family="STIX Two Text, serif" font-style="italic" text-anchor="end">u</text>
+                  <text x="38" y="28" fill="#94a3b8" font-size="11" font-family="STIX Two Text, serif" font-style="italic" text-anchor="end">v</text>
+                  <text x="38" y="206" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" text-anchor="end">0</text>
+
+                  <!-- Region 1: \int v du (Indigo under curve) -->
+                  <path d="M 115 192 L 115 142 Q 210 120, 325 46 L 325 192 Z" fill="#6366f1" fill-opacity="0.32" />
+                  <!-- Region 2: \int u dv (Emerald left of curve) -->
+                  <path d="M 48 142 L 115 142 Q 210 120, 325 46 L 48 46 Z" fill="#10b981" fill-opacity="0.30" />
+                  <!-- Inner removed rectangle u1 v1 -->
+                  <rect x="48" y="142" width="67" height="50" fill="#1e293b" stroke="#475569" stroke-dasharray="3 2" stroke-width="1" />
+
+                  <!-- Outer bounding rectangle u2 v2 -->
+                  <rect x="48" y="46" width="277" height="146" fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.2" />
+
+                  <!-- Parametric Curve (u(x), v(x)) -->
+                  <path d="M 115 142 Q 210 120, 325 46" fill="none" stroke="#fbbf24" stroke-width="3" />
+                  <circle cx="115" cy="142" r="4" fill="#fbbf24" />
+                  <circle cx="325" cy="46" r="4" fill="#fbbf24" />
+
+                  <!-- Labels -->
+                  <text x="115" y="206" fill="#cbd5e1" font-size="10.5" font-family="STIX Two Text, serif" text-anchor="middle"><tspan font-style="italic">u</tspan><tspan dy="2" font-size="78%">1</tspan></text>
+                  <text x="325" y="206" fill="#cbd5e1" font-size="10.5" font-family="STIX Two Text, serif" text-anchor="middle"><tspan font-style="italic">u</tspan><tspan dy="2" font-size="78%">2</tspan></text>
+                  <text x="41" y="145" fill="#cbd5e1" font-size="10.5" font-family="STIX Two Text, serif" text-anchor="end"><tspan font-style="italic">v</tspan><tspan dy="2" font-size="78%">1</tspan></text>
+                  <text x="41" y="50" fill="#cbd5e1" font-size="10.5" font-family="STIX Two Text, serif" text-anchor="end"><tspan font-style="italic">v</tspan><tspan dy="2" font-size="78%">2</tspan></text>
+
+                  <text x="145" y="88" fill="#6ee7b7" font-size="11.5" font-weight="bold" font-family="STIX Two Text, serif" text-anchor="middle">∫ <tspan font-style="italic">u dv</tspan></text>
+                  <text x="245" y="158" fill="#a5b4fc" font-size="11.5" font-weight="bold" font-family="STIX Two Text, serif" text-anchor="middle">∫ <tspan font-style="italic">v du</tspan></text>
+                  <text x="81.5" y="170" fill="#94a3b8" font-size="9.5" font-family="STIX Two Text, serif" text-anchor="middle"><tspan font-style="italic">u</tspan><tspan dy="2" font-size="75%">1</tspan><tspan dy="-2" font-style="italic">v</tspan><tspan dy="2" font-size="75%">1</tspan></text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 01: CORE THEORY, LIATE STRATEGY & REDUCTION FORMULAE          -->
+        <!-- ===================================================================== -->
+        <section id="chapter-01" class="space-y-6">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-brand-600 text-white">Chapter 01</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Core Theory, LIATE Selection Rule &amp; HKDSE M2 Patterns</h2>
+          </div>
+
+          <!-- 1.1 Product Rule Derivation & Fundamental Formula -->
+          <article id="sec-1-1" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.1 Derivation from the Product Rule &amp; Fundamental Theorem</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Core Identity: $\int u\,dv = uv - \int v\,du$</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-indigo-100 dark:border-indigo-900/50 bg-indigo-50/50 dark:bg-indigo-950/20 p-4 space-y-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">Product Rule Origin</div>
+                <div class="text-sm">$$\frac{d}{dx}[u(x)v(x)] = u(x)v'(x) + v(x)u'(x)$$</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">Integrating both sides with respect to $x$ and rearranging yields the integration by parts formula.</p>
+              </div>
+              <div class="rounded-2xl border border-emerald-100 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 space-y-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Indefinite &amp; Definite Forms</div>
+                <div class="text-sm">$$\int u\,\frac{dv}{dx}\,dx = uv - \int v\,\frac{du}{dx}\,dx$$</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">For definite integrals: $\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du$. Note that $\big[uv\big]_a^b$ is already evaluated!</p>
+              </div>
+              <div class="rounded-2xl border border-amber-100 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 p-4 space-y-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">M2 Exam Presentation Rule</div>
+                <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                  Always choose $dv$ so that $v = \int dv$ is <strong>easy to integrate</strong>, and choose $u$ so that $du$ becomes <strong>simpler</strong> than $u$. Remember $+C$ at the final line of indefinite integrals!
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.2 LIATE Priority Hierarchy -->
+          <article id="sec-1-2" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.2 The LIATE Priority Rule for Choosing $u$</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Top = Pick as $u$ | Bottom = Pick as $dv$</span>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700">
+                    <th class="p-3 font-bold">Priority</th>
+                    <th class="p-3 font-bold">Function Family</th>
+                    <th class="p-3 font-bold">Typical M2 Examples</th>
+                    <th class="p-3 font-bold text-brand-700 dark:text-brand-300">Why Choose as $u$?</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr>
+                    <td class="p-3 font-mono font-extrabold text-rose-600 dark:text-rose-400">1. L</td>
+                    <td class="p-3 font-bold">Logarithmic</td>
+                    <td class="p-3 font-mono">$\ln x,\; \ln(x^2+1),\; (\ln x)^2$</td>
+                    <td class="p-3">No elementary antiderivative; $du = \frac{1}{x}\,dx$ turns log into algebraic!</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-mono font-extrabold text-amber-600 dark:text-amber-400">2. I</td>
+                    <td class="p-3 font-bold">Inverse Trigonometric</td>
+                    <td class="p-3 font-mono">$\tan^{-1} x,\; \sin^{-1} x$</td>
+                    <td class="p-3">Differentiating yields rational/algebraic functions like $\frac{1}{1+x^2}$ (if encountered in extensions).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-mono font-extrabold text-emerald-600 dark:text-emerald-400">3. A</td>
+                    <td class="p-3 font-bold">Algebraic (Polynomial)</td>
+                    <td class="p-3 font-mono">$x,\; x^2,\; (2x+1)^3,\; x^n$</td>
+                    <td class="p-3">Each differentiation lowers the polynomial degree by $1$ until it vanishes!</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-mono font-extrabold text-sky-600 dark:text-sky-400">4. T</td>
+                    <td class="p-3 font-bold">Trigonometric</td>
+                    <td class="p-3 font-mono">$\sin ax,\; \cos bx,\; \sec^2 x$</td>
+                    <td class="p-3">Easily integrated when paired with $\mathbf{A}$, or chosen as $u$ in cyclic $\mathbf{T}\cdot\mathbf{E}$ pairs.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-mono font-extrabold text-indigo-600 dark:text-indigo-400">5. E</td>
+                    <td class="p-3 font-bold">Exponential</td>
+                    <td class="p-3 font-mono">$e^{ax},\; e^{-x},\; a^x$</td>
+                    <td class="p-3">Easiest to integrate ($dv = e^{ax}\,dx \implies v = \frac{1}{a}e^{ax}$); stays invariant.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- 1.3 Repeated & Tabular DI Method -->
+          <article id="sec-1-3" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.3 Repeated IBP, Tabular (DI) Verification &amp; Hidden $dv = 1\,dx$</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">Fast Check &amp; Single-Function Trick</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Tabular (DI) Method for $\int P_n(x) g(x)\,dx$</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  When $u = P_n(x)$ is a polynomial of degree $n$ and $dv = g(x)\,dx$ is $e^{ax}$, $\sin ax$, or $\cos ax$:
+                </p>
+                <div class="text-xs">
+                  $$\int u\,v^{(n+1)}\,dx = u v^{(n)} - u' v^{(n-1)} + u'' v^{(n-2)} - \cdots + (-1)^n u^{(n)} v + C$$
+                </div>
+                <p class="text-[11px] text-amber-700 dark:text-amber-300 font-semibold">
+                  Exam Tip: In HKDSE M2 Paper 1, write out each step explicitly ($\int u\,dv = uv - \int v\,du$) and use the Tabular DI table to verify signs in 10 seconds!
+                </p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Hidden $dv = 1\,dx$ &amp; Substitution-First Combos</h4>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+                  <li><strong>Pure Logarithms:</strong> $\int \ln(ax+b)\,dx$ or $\int (\ln x)^2\,dx \implies$ set $u = \ln(\dots)$ and $dv = 1\,dx$.</li>
+                  <li><strong>$\sec^3 x$ / $\csc^3 x$ Split:</strong> Write $\int \sec^3 x\,dx = \int \sec x \cdot \sec^2 x\,dx$ with $u = \sec x$, $dv = \sec^2 x\,dx$, then apply $\tan^2 x = \sec^2 x - 1$.</li>
+                  <li><strong>Substitution + IBP:</strong> For $\int e^{\sqrt{x}}\,dx$ or $\int \sin(\ln x)\,dx$, substitute $t = \sqrt{x}$ or $t = \ln x$ first!</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1.4 Cyclic Integrals & 1.5 Reduction Formulae -->
+          <article id="sec-1-4" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-700 dark:text-brand-400">1.4 Cyclic (Boomerang) Integrals &amp; 1.5 M2 Reduction Formulae</h3>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">Signature HKDSE M2 Section B Question Type</span>
+            </div>
+            <div id="sec-1-5" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-rose-100 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-950/20 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-rose-800 dark:text-rose-300">Cyclic Integrals ($I = \int e^{ax}\sin bx\,dx$)</h4>
+                <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  Apply IBP <strong>twice</strong> keeping the same family for $u$ (e.g., always $u = e^{ax}$ or always $u = \sin bx$):
+                </p>
+                <div class="text-xs">
+                  $$I = \text{Boundary Terms} - \frac{b^2}{a^2} I \implies \left(1 + \frac{b^2}{a^2}\right) I = \text{Boundary Terms}$$
+                </div>
+                <p class="text-[11px] text-rose-700 dark:text-rose-300 font-semibold">
+                  Trap Warning: Switching $u$ on the second step produces $I = I$ ($0 = 0$), cancelling everything!
+                </p>
+              </div>
+              <div class="rounded-2xl border border-sky-100 dark:border-sky-900/50 bg-sky-50/50 dark:bg-sky-950/20 p-4 space-y-2">
+                <h4 class="text-sm font-bold text-sky-800 dark:text-sky-300">Reduction Formulae ($I_n$ in terms of $I_{n-1}$ or $I_{n-2}$)</h4>
+                <ul class="text-xs text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+                  <li>$I_n = \int x^n e^{ax}\,dx \implies I_n = \frac{1}{a}x^n e^{ax} - \frac{n}{a}I_{n-1}$.</li>
+                  <li>$I_n = \int (\ln x)^n\,dx \implies I_n = x(\ln x)^n - n I_{n-1}$.</li>
+                  <li>$I_n = \int \sin^n x\,dx \implies n I_n = -\sin^{n-1}x\cos x + (n-1)I_{n-2}$ (using $\cos^2 x = 1 - \sin^2 x$).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 02: 4 INTERACTIVE LABS + 3-MCQ CONCEPT CHECK AFTER EACH LAB   -->
+        <!-- ===================================================================== -->
+        <section id="chapter-02" class="space-y-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-sky-600 text-white">Chapter 02</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Interactive Calculus Labs &amp; Concept Check Quizzes (3 MCQs per Lab)</h2>
+            </div>
+            <span class="text-xs font-mono text-slate-500">4 Labs × 3 MCQs = 12 Concept Check MCQs</span>
+          </div>
+
+          <!-- =================================================================== -->
+          <!-- LAB 2.1: DEFINITE IBP AREA DECOMPOSITION LAB + 3 CONCEPT MCQs       -->
+          <!-- =================================================================== -->
+          <div id="tool-2-1" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.1 • Definite Integration by Parts Visualizer</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Exact Numerical Verification: $\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du$</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setLab1Preset('xe_x', 0, 2)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand-100 dark:bg-slate-800 dark:hover:bg-brand-900/50 text-slate-700 dark:text-slate-200 transition">$\int_0^2 x e^x\,dx$</button>
+                <button type="button" onclick="setLab1Preset('ln_x', 1, 3)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-emerald-900/50 text-slate-700 dark:text-slate-200 transition">$\int_1^3 \ln x\,dx$</button>
+                <button type="button" onclick="setLab1Preset('xsin_x', 0, 3.1416)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-amber-900/50 text-slate-700 dark:text-slate-200 transition">$\int_0^\pi x\sin x\,dx$</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div>
+                    <label for="lab1FuncSelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Select Definite Integral:</label>
+                    <select id="lab1FuncSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold">
+                      <option value="xe_x" selected>∫ x eˣ dx   (u = x, dv = eˣ dx)</option>
+                      <option value="ln_x">∫ ln x dx   (u = ln x, dv = 1 dx)</option>
+                      <option value="xsin_x">∫ x sin x dx (u = x, dv = sin x dx)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Lower Limit ($a$):</span>
+                      <span id="lab1AVal" class="font-mono text-brand-600 dark:text-brand-400">a = 0.0</span>
+                    </div>
+                    <input id="lab1ASlider" type="range" min="0" max="2" step="0.2" value="0" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Upper Limit ($b$):</span>
+                      <span id="lab1BVal" class="font-mono text-emerald-600 dark:text-emerald-400">b = 2.0</span>
+                    </div>
+                    <input id="lab1BSlider" type="range" min="0.6" max="3.2" step="0.2" value="2" class="w-full" />
+                  </div>
+                </div>
+                <div id="lab1EquationBox" class="rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1.5"></div>
+              </div>
+
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">Shaded Area $\int_a^b f(x)\,dx$ vs. Antiderivative $F(x)$</span>
+                  <span id="lab1ExactBadge" class="px-2 py-0.5 rounded-full font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Exact = 8.389</span>
+                </div>
+                <svg id="lab1Svg" viewBox="0 0 620 250" class="w-full h-auto"></svg>
+              </div>
+            </div>
+
+            <!-- Concept Check Quiz 2.1 (3 MCQs immediately after Lab 2.1) -->
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Concept Check 2.1 • LIATE Choice &amp; Basic IBP (3 MCQs)
+                </span>
+                <span id="scoreBadge_lab1" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">0 / 3</span>
+              </div>
+              <div id="quizContainer_lab1" class="grid grid-cols-1 gap-4"></div>
+            </div>
+          </div>
+
+          <!-- =================================================================== -->
+          <!-- LAB 2.2: TABULAR (DI) REPEATED IBP GENERATOR + 3 CONCEPT MCQs       -->
+          <!-- =================================================================== -->
+          <div id="tool-2-2" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.2 • Repeated IBP &amp; Tabular (DI) Simulator</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Step-by-Step Polynomial Degree Reduction: $\int x^n e^{ax}\,dx$ &amp; $\int x^n \cos(ax)\,dx$</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setLab2Preset('exp', 2, 2)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-emerald-900/50 text-slate-700 dark:text-slate-200 transition">$\int x^2 e^{2x}\,dx$</button>
+                <button type="button" onclick="setLab2Preset('exp', 3, -1)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-brand-100 dark:bg-slate-800 dark:hover:bg-brand-900/50 text-slate-700 dark:text-slate-200 transition">$\int x^3 e^{-x}\,dx$</button>
+                <button type="button" onclick="setLab2Preset('cos', 2, 1)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-amber-900/50 text-slate-700 dark:text-slate-200 transition">$\int x^2 \cos x\,dx$</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div>
+                    <label for="lab2TypeSelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Integrand Family ($dv$):</label>
+                    <select id="lab2TypeSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold">
+                      <option value="exp" selected>∫ xⁿ eᵃˣ dx  (Exponential dv)</option>
+                      <option value="cos">∫ xⁿ cos(ax) dx (Cosine dv)</option>
+                      <option value="sin">∫ xⁿ sin(ax) dx (Sine dv)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Polynomial Degree ($n$):</span>
+                      <span id="lab2NVal" class="font-mono text-brand-600 dark:text-brand-400">n = 2</span>
+                    </div>
+                    <input id="lab2NSlider" type="range" min="1" max="3" step="1" value="2" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Inner Coefficient ($a \neq 0$):</span>
+                      <span id="lab2AVal" class="font-mono text-emerald-600 dark:text-emerald-400">a = 2</span>
+                    </div>
+                    <select id="lab2ASelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold">
+                      <option value="-2">a = -2</option>
+                      <option value="-1">a = -1</option>
+                      <option value="1">a = 1</option>
+                      <option value="2" selected>a = 2</option>
+                      <option value="3">a = 3</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="lab2FormulaBox" class="rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1.5"></div>
+              </div>
+
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">Alternating Sign &amp; Derivative/Integral Cascade Table</span>
+                  <span id="lab2StepsBadge" class="px-2 py-0.5 rounded-full font-mono bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">2 IBP Applications</span>
+                </div>
+                <div id="lab2TableContainer" class="overflow-x-auto"></div>
+              </div>
+            </div>
+
+            <!-- Concept Check Quiz 2.2 (3 MCQs immediately after Lab 2.2) -->
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Concept Check 2.2 • Repeated IBP &amp; Logarithmic Integrals (3 MCQs)
+                </span>
+                <span id="scoreBadge_lab2" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">0 / 3</span>
+              </div>
+              <div id="quizContainer_lab2" class="grid grid-cols-1 gap-4"></div>
+            </div>
+          </div>
+
+          <!-- =================================================================== -->
+          <!-- LAB 2.3: CYCLIC INTEGRAL SOLVER ($e^{ax}\sin bx$ / $e^{ax}\cos bx$) -->
+          <!-- =================================================================== -->
+          <div id="tool-2-3" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.3 • Cyclic (Boomerang) Integration by Parts</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Damped Oscillation Curve &amp; Exact Closed-Form Solver for $\int e^{ax}\sin(bx)\,dx$</h3>
+              </div>
+              <button type="button" onclick="resetLab3()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                Reset $a = -1, b = 2$
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div>
+                    <label for="lab3TrigSelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Cyclic Integrand Type:</label>
+                    <select id="lab3TrigSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold">
+                      <option value="sin" selected>I = ∫ eᵃˣ sin(bx) dx</option>
+                      <option value="cos">I = ∫ eᵃˣ cos(bx) dx</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Exponential Rate ($a \neq 0$):</span>
+                      <span id="lab3AVal" class="font-mono text-indigo-600 dark:text-indigo-400">a = -1</span>
+                    </div>
+                    <input id="lab3ASlider" type="range" min="-3" max="3" step="1" value="-1" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Angular Frequency ($b &gt; 0$):</span>
+                      <span id="lab3BVal" class="font-mono text-emerald-600 dark:text-emerald-400">b = 2</span>
+                    </div>
+                    <input id="lab3BSlider" type="range" min="1" max="4" step="1" value="2" class="w-full" />
+                  </div>
+                </div>
+                <div id="lab3ResultBox" class="rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1.5"></div>
+              </div>
+
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">Integrand $f(x)$ (Solid) vs. Exponential Envelope $\pm e^{ax}$ (Dashed)</span>
+                  <span id="lab3Badge" class="px-2.5 py-0.5 rounded-full font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Denom: a² + b² = 5</span>
+                </div>
+                <svg id="lab3Svg" viewBox="0 0 620 250" class="w-full h-auto"></svg>
+              </div>
+            </div>
+
+            <!-- Concept Check Quiz 2.3 (3 MCQs immediately after Lab 2.3) -->
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Concept Check 2.3 • Cyclic Integrals &amp; Trigonometric Combos (3 MCQs)
+                </span>
+                <span id="scoreBadge_lab3" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">0 / 3</span>
+              </div>
+              <div id="quizContainer_lab3" class="grid grid-cols-1 gap-4"></div>
+            </div>
+          </div>
+
+          <!-- =================================================================== -->
+          <!-- LAB 2.4: M2 REDUCTION FORMULA & WALLIS INTEGRAL LAB + 3 MCQs        -->
+          <!-- =================================================================== -->
+          <div id="tool-2-4" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">Interactive Lab 2.4 • HKDSE M2 Reduction Formula Explorer</span>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Recursive Evaluation of $I_n = \int_0^{\pi/2} \sin^n x\,dx$, $\int_0^1 x^n e^x\,dx$ &amp; $\int_1^e (\ln x)^n\,dx$</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setLab4Preset('sin_wallis', 5)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-rose-100 dark:bg-slate-800 dark:hover:bg-rose-900/50 text-slate-700 dark:text-slate-200 transition">$\int_0^{\pi/2} \sin^n x\,dx$</button>
+                <button type="button" onclick="setLab4Preset('xe_unit', 4)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-100 dark:bg-slate-800 dark:hover:bg-indigo-900/50 text-slate-700 dark:text-slate-200 transition">$\int_0^1 x^n e^x\,dx$</button>
+                <button type="button" onclick="setLab4Preset('ln_e', 4)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-emerald-900/50 text-slate-700 dark:text-slate-200 transition">$\int_1^e (\ln x)^n\,dx$</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 space-y-3">
+                  <div>
+                    <label for="lab4TypeSelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">M2 Reduction Sequence:</label>
+                    <select id="lab4TypeSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold">
+                      <option value="sin_wallis" selected>Iₙ = ∫₀^(π/2) sinⁿ x dx  (Iₙ = (n-1)/n · Iₙ₋₂)</option>
+                      <option value="xe_unit">Iₙ = ∫₀¹ xⁿ eˣ dx       (Iₙ = e - n·Iₙ₋₁)</option>
+                      <option value="ln_e">Iₙ = ∫₁ᵉ (ln x)ⁿ dx     (Iₙ = e - n·Iₙ₋₁)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span>Target Index ($n$):</span>
+                      <span id="lab4NVal" class="font-mono text-rose-600 dark:text-rose-400">n = 5</span>
+                    </div>
+                    <input id="lab4NSlider" type="range" min="0" max="7" step="1" value="5" class="w-full" />
+                  </div>
+                </div>
+                <div id="lab4FormulaBox" class="rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1.5"></div>
+              </div>
+
+              <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-slate-700 dark:text-slate-200">Sequence Convergence ($I_0, I_1, \dots, I_n$)</span>
+                  <span id="lab4ValBadge" class="px-2.5 py-0.5 rounded-full font-mono font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">I₅ = 8/15 ≈ 0.5333</span>
+                </div>
+                <svg id="lab4Svg" viewBox="0 0 620 250" class="w-full h-auto"></svg>
+              </div>
+            </div>
+
+            <!-- Concept Check Quiz 2.4 (3 MCQs immediately after Lab 2.4) -->
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Concept Check 2.4 • Reduction Formulae &amp; Definite Bounds (3 MCQs)
+                </span>
+                <span id="scoreBadge_lab4" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">0 / 3</span>
+              </div>
+              <div id="quizContainer_lab4" class="grid grid-cols-1 gap-4"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 03: GRADED WORKED EXAMPLES & EXERCISES WITH MARKING SCHEMES   -->
+        <!-- ===================================================================== -->
+        <section id="chapter-03" class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-amber-600 text-white">Chapter 03</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Graded Worked Examples &amp; Practice Exercises (Hints, Solutions &amp; Marking Schemes)</h2>
+            </div>
+            <span class="text-xs font-mono text-slate-500">Level 1 → Level 3</span>
+          </div>
+
+          <div id="gradedExercisesContainer" class="space-y-5">
+            <!-- Dynamically rendered Graded Worked Examples & Exercises -->
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 04: HKAL & HKDSE M2 PAST PAPER CONVENTIONAL QUESTIONS (1997–2026) -->
+        <!-- ===================================================================== -->
+        <section id="chapter-04" class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-rose-600 text-white">Chapter 04</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Past Paper Conventional Questions (HKAL &amp; HKDSE M2, 1997–2026)</h2>
+            </div>
+            <span class="text-xs font-mono text-slate-500">1997–2026 • Full Solutions &amp; Marking Scheme</span>
+          </div>
+
+          <div id="dsePaper1Container" class="space-y-5">
+            <!-- Dynamically rendered 1997–2026 Conventional Questions -->
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHAPTER 05: HKDSE M2 RAPID DRILL & PAST PAPER CONCEPT MCQs (1997–2026) -->
+        <!-- ===================================================================== -->
+        <section id="chapter-05" class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-indigo-600 text-white">Chapter 05</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">M2 Rapid-Drill &amp; Past-Paper Concept MCQs (1997–2026 Archive)</h2>
+            </div>
+            <span id="scoreBadge_dse_mc" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">0 / 20</span>
+          </div>
+
+          <div id="dsePaper2Container" class="space-y-5">
+            <!-- Dynamically rendered 1997–2026 M2 Concept & Past Paper Drill MCQs -->
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-center text-xs text-slate-500 dark:text-slate-400">
+          HKDSE Mathematics (Extended Part Module 2 — Algebra &amp; Calculus) • Complete Interactive Digital Textbook: <strong>Integration by Parts (1997–2026)</strong> • MathJax 3 SVG Equations &amp; Vector Diagrams.
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT ENGINE: LABS, 12 CONCEPT CHECK MCQs, GRADED BANK & 1997–2026   -->
+  <!-- ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. SAFE MATHJAX SVG RE-TYPESET HELPER
+    // -------------------------------------------------------------------------
+    function typesetMath(elements) {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise(elements ? (Array.isArray(elements) ? elements : [elements]) : undefined)
+          .catch(err => console.warn('MathJax typeset warning:', err));
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. THEME TOGGLE, MOBILE DRAWER, READING PROGRESS & HTML EXPORT
+    // -------------------------------------------------------------------------
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark';
+      }
+      localStorage.setItem('hkdse_m2_ibp_theme_v1', isDark ? 'dark' : 'light');
+    }
+
+    const savedTheme = localStorage.getItem('hkdse_m2_ibp_theme_v1');
+    applyTheme(savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches));
+
+    themeToggleBtn.addEventListener('click', () => {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    });
+
+    const mobileTocBtn = document.getElementById('mobileTocBtn');
+    const sidebarDrawer = document.getElementById('sidebarDrawer');
+    mobileTocBtn.addEventListener('click', () => {
+      sidebarDrawer.classList.toggle('hidden');
+      sidebarDrawer.classList.toggle('fixed');
+      sidebarDrawer.classList.toggle('inset-x-3');
+      sidebarDrawer.classList.toggle('top-16');
+      sidebarDrawer.classList.toggle('z-50');
+      sidebarDrawer.classList.toggle('shadow-2xl');
+    });
+
+    document.querySelectorAll('.toc-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024 && !sidebarDrawer.classList.contains('hidden')) {
+          sidebarDrawer.classList.add('hidden');
+          sidebarDrawer.classList.remove('fixed', 'inset-x-3', 'top-16', 'z-50', 'shadow-2xl');
+        }
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('readingProgress').style.width = pct.toFixed(1) + '%';
+
+      const sections = ['hero-cover', 'chapter-01', 'sec-1-1', 'sec-1-2', 'sec-1-3', 'sec-1-4', 'sec-1-5', 'chapter-02', 'tool-2-1', 'tool-2-2', 'tool-2-3', 'tool-2-4', 'chapter-03', 'chapter-04', 'chapter-05'];
+      let currentId = 'hero-cover';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) {
+          currentId = id;
+        }
+      }
+      document.querySelectorAll('.toc-link').forEach(a => {
+        const href = a.getAttribute('href').replace('#', '');
+        if (href === currentId) {
+          a.classList.add('bg-brand-100', 'dark:bg-brand-900/50', 'text-brand-700', 'dark:text-brand-300', 'font-bold');
+        } else {
+          a.classList.remove('bg-brand-100', 'dark:bg-brand-900/50', 'text-brand-700', 'dark:text-brand-300', 'font-bold');
+        }
+      });
+    });
+
+    document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'HKAL_HKDSE_M2_Integration_By_Parts_Interactive_EBook_1997_2026.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // -------------------------------------------------------------------------
+    // 3. INTERACTIVE LAB 2.1: DEFINITE IBP AREA VISUALIZER
+    // -------------------------------------------------------------------------
+    function setLab1Preset(fnKey, aVal, bVal) {
+      document.getElementById('lab1FuncSelect').value = fnKey;
+      document.getElementById('lab1ASlider').value = aVal;
+      document.getElementById('lab1BSlider').value = bVal;
+      updateLab1();
+    }
+
+    function updateLab1() {
+      const fnKey = document.getElementById('lab1FuncSelect').value;
+      let a = parseFloat(document.getElementById('lab1ASlider').value);
+      let b = parseFloat(document.getElementById('lab1BSlider').value);
+
+      if (fnKey === 'ln_x' && a < 0.2) {
+        a = 0.2;
+        document.getElementById('lab1ASlider').value = 0.2;
+      }
+      if (b <= a + 0.2) {
+        b = parseFloat((a + 0.4).toFixed(1));
+        document.getElementById('lab1BSlider').value = b;
+      }
+
+      document.getElementById('lab1AVal').textContent = `a = ${a.toFixed(1)}`;
+      document.getElementById('lab1BVal').textContent = `b = ${b.toFixed(1)}`;
+
+      let f, F, texStep, uvTerm, vduTerm, exactVal, xMin = 0, xMax = 3.4;
+      if (fnKey === 'xe_x') {
+        f = x => x * Math.exp(x);
+        F = x => (x - 1) * Math.exp(x);
+        uvTerm = b * Math.exp(b) - a * Math.exp(a);
+        vduTerm = Math.exp(b) - Math.exp(a);
+        exactVal = uvTerm - vduTerm;
+        texStep = `\\Big[x e^x\\Big]_{${a.toFixed(1)}}^{${b.toFixed(1)}} - \\int_{${a.toFixed(1)}}^{${b.toFixed(1)}} e^x\\,dx = ${uvTerm.toFixed(3)} - ${vduTerm.toFixed(3)}`;
+      } else if (fnKey === 'ln_x') {
+        xMin = 0.1;
+        f = x => Math.log(x);
+        F = x => x * Math.log(x) - x;
+        uvTerm = b * Math.log(b) - a * Math.log(a);
+        vduTerm = b - a;
+        exactVal = uvTerm - vduTerm;
+        texStep = `\\Big[x\\ln x\\Big]_{${a.toFixed(1)}}^{${b.toFixed(1)}} - \\int_{${a.toFixed(1)}}^{${b.toFixed(1)}} 1\\,dx = ${uvTerm.toFixed(3)} - ${vduTerm.toFixed(3)}`;
+      } else {
+        f = x => x * Math.sin(x);
+        F = x => -x * Math.cos(x) + Math.sin(x);
+        uvTerm = -b * Math.cos(b) - (-a * Math.cos(a));
+        vduTerm = -(Math.sin(b) - Math.sin(a));
+        exactVal = uvTerm - vduTerm;
+        texStep = `\\Big[-x\\cos x\\Big]_{${a.toFixed(1)}}^{${b.toFixed(1)}} + \\int_{${a.toFixed(1)}}^{${b.toFixed(1)}} \\cos x\\,dx = ${uvTerm.toFixed(3)} + ${(-vduTerm).toFixed(3)}`;
+      }
+
+      document.getElementById('lab1ExactBadge').textContent = `Exact = ${exactVal.toFixed(4)}`;
+      const eqBox = document.getElementById('lab1EquationBox');
+      eqBox.innerHTML = `
+        <div><strong>IBP Split:</strong> $\\big[uv\\big]_a^b = ${uvTerm.toFixed(3)}$, $\\int_a^b v\\,du = ${vduTerm.toFixed(3)}$</div>
+        <div><strong>Evaluation:</strong> $${texStep}$</div>
+        <div><strong>Definite Integral Value:</strong> $I = \\mathbf{${exactVal.toFixed(4)}}$</div>
+      `;
+      typesetMath(eqBox);
+
+      const svg = document.getElementById('lab1Svg');
+      let ys = [0];
+      for (let i = 0; i <= 60; i++) {
+        const xv = xMin + (i / 60) * (xMax - xMin);
+        ys.push(f(xv));
+      }
+      const yMin = Math.min(-1.5, Math.min(...ys) * 1.1);
+      const yMax = Math.max(3, Math.max(...ys) * 1.1);
+
+      const padL = 48, padR = 25, topY = 25, botY = 210;
+      const mapX = x => padL + ((x - xMin) / (xMax - xMin)) * (620 - padL - padR);
+      const mapY = y => botY - ((y - yMin) / (yMax - yMin || 1)) * (botY - topY);
+      const zeroY = mapY(0);
+
+      let curvePts = [];
+      for (let i = 0; i <= 80; i++) {
+        const xv = xMin + (i / 80) * (xMax - xMin);
+        curvePts.push(`${i === 0 ? 'M' : 'L'} ${mapX(xv).toFixed(1)} ${mapY(f(xv)).toFixed(1)}`);
+      }
+
+      let areaPts = [`M ${mapX(a).toFixed(1)} ${zeroY.toFixed(1)}`];
+      for (let i = 0; i <= 50; i++) {
+        const xv = a + (i / 50) * (b - a);
+        areaPts.push(`L ${mapX(xv).toFixed(1)} ${mapY(f(xv)).toFixed(1)}`);
+      }
+      areaPts.push(`L ${mapX(b).toFixed(1)} ${zeroY.toFixed(1)} Z`);
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${zeroY}" x2="${620 - padR}" y2="${zeroY}" stroke="#64748b" stroke-width="1.5" />
+        <line x1="${padL}" y1="${topY}" x2="${padL}" y2="${botY}" stroke="#64748b" stroke-width="1.5" />
+        <path d="${areaPts.join(' ')}" fill="#10b981" fill-opacity="0.28" stroke="#10b981" stroke-width="1.2" />
+        <path d="${curvePts.join(' ')}" fill="none" stroke="#6366f1" stroke-width="2.6" />
+        <line x1="${mapX(a)}" y1="${zeroY}" x2="${mapX(a)}" y2="${mapY(f(a))}" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1.5" />
+        <line x1="${mapX(b)}" y1="${zeroY}" x2="${mapX(b)}" y2="${mapY(f(b))}" stroke="#f59e0b" stroke-dasharray="3 3" stroke-width="1.5" />
+        <circle cx="${mapX(a)}" cy="${mapY(f(a))}" r="4.5" fill="#f59e0b" />
+        <circle cx="${mapX(b)}" cy="${mapY(f(b))}" r="4.5" fill="#f59e0b" />
+        <text x="${mapX(a)}" y="${zeroY + 15}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono" fill="#f59e0b">a=${a.toFixed(1)}</text>
+        <text x="${mapX(b)}" y="${zeroY + 15}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono" fill="#f59e0b">b=${b.toFixed(1)}</text>
+        <text x="330" y="238" text-anchor="middle" font-size="11" font-weight="bold" fill="#059669">Net Signed Area = [uv] − ∫ v du = ${exactVal.toFixed(4)}</text>
+      `;
+    }
+
+    ['lab1FuncSelect', 'lab1ASlider', 'lab1BSlider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateLab1);
+      document.getElementById(id).addEventListener('change', updateLab1);
+    });
+
+    // -------------------------------------------------------------------------
+    // 4. INTERACTIVE LAB 2.2: TABULAR (DI) REPEATED IBP GENERATOR
+    // -------------------------------------------------------------------------
+    function setLab2Preset(type, n, a) {
+      document.getElementById('lab2TypeSelect').value = type;
+      document.getElementById('lab2NSlider').value = n;
+      document.getElementById('lab2ASelect').value = a;
+      updateLab2();
+    }
+
+    function updateLab2() {
+      const type = document.getElementById('lab2TypeSelect').value;
+      const n = parseInt(document.getElementById('lab2NSlider').value, 10);
+      const a = parseInt(document.getElementById('lab2ASelect').value, 10);
+
+      document.getElementById('lab2NVal').textContent = `n = ${n}`;
+      document.getElementById('lab2AVal').textContent = `a = ${a}`;
+      document.getElementById('lab2StepsBadge').textContent = `${n} IBP Step${n > 1 ? 's' : ''}`;
+
+      // Build D and I columns
+      const dCols = [];
+      let coeff = 1;
+      for (let k = 0; k <= n + 1; k++) {
+        const deg = n - k;
+        if (deg < 0) {
+          dCols.push('0');
+        } else if (deg === 0) {
+          dCols.push(`${coeff}`);
+        } else if (deg === 1) {
+          dCols.push(`${coeff === 1 ? '' : coeff}x`);
+        } else {
+          dCols.push(`${coeff === 1 ? '' : coeff}x^{${deg}}`);
+        }
+        coeff *= Math.max(0, deg);
+      }
+
+      const iCols = [];
+      const aStr = a === 1 ? '' : (a === -1 ? '-' : `${a}`);
+      for (let k = 0; k <= n + 1; k++) {
+        const denom = Math.pow(a, k);
+        if (type === 'exp') {
+          iCols.push(k === 0 ? `e^{${aStr}x}` : `\\dfrac{e^{${aStr}x}}{${denom}}`);
+        } else if (type === 'cos') {
+          const cycle = k % 4;
+          const fnName = (cycle === 0) ? `\\cos(${aStr}x)` : (cycle === 1) ? `\\sin(${aStr}x)` : (cycle === 2) ? `-\\cos(${aStr}x)` : `-\\sin(${aStr}x)`;
+          iCols.push(k === 0 ? fnName : `\\dfrac{${fnName}}{${denom}}`);
+        } else {
+          const cycle = k % 4;
+          const fnName = (cycle === 0) ? `\\sin(${aStr}x)` : (cycle === 1) ? `-\\cos(${aStr}x)` : (cycle === 2) ? `-\\sin(${aStr}x)` : `\\cos(${aStr}x)`;
+          iCols.push(k === 0 ? fnName : `\\dfrac{${fnName}}{${denom}}`);
+        }
+      }
+
+      let rowsHtml = '';
+      for (let k = 0; k <= n + 1; k++) {
+        const sign = k % 2 === 0 ? '+' : '−';
+        const signClass = k % 2 === 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+        const diagArrow = k <= n ? `<span class="text-xs font-mono text-amber-600 dark:text-amber-400">↘ pair with I[${k + 1}]</span>` : `<span class="text-xs font-mono text-slate-400">Stop (0)</span>`;
+        rowsHtml += `
+          <tr class="border-b border-slate-200 dark:border-slate-800">
+            <td class="p-2 font-mono font-extrabold ${signClass} text-center">${sign}</td>
+            <td class="p-2 text-center">$${dCols[k]}$</td>
+            <td class="p-2 text-center">$${iCols[k]}$</td>
+            <td class="p-2 text-right">${diagArrow}</td>
+          </tr>
+        `;
+      }
+
+      const tableCont = document.getElementById('lab2TableContainer');
+      tableCont.innerHTML = `
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <th class="p-2 text-center">Sign</th>
+              <th class="p-2 text-center">Differentiate ($u$)</th>
+              <th class="p-2 text-center">Integrate ($dv$)</th>
+              <th class="p-2 text-right">Diagonal Product</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      let terms = [];
+      for (let k = 0; k <= n; k++) {
+        const sign = k % 2 === 0 ? (k === 0 ? '' : ' + ') : ' - ';
+        terms.push(`${sign}\\left(${dCols[k]}\\right)\\left(${iCols[k + 1]}\\right)`);
+      }
+
+      const fBox = document.getElementById('lab2FormulaBox');
+      fBox.innerHTML = `
+        <div><strong>Strategy:</strong> Differentiate $u = x^{${n}}$ repeatedly (${n + 1}$ times) until reaching $0$.</div>
+        <div><strong>Expanded Antiderivative:</strong></div>
+        <div class="overflow-x-auto">$$${terms.join('')} + C$$</div>
+      `;
+      typesetMath([tableCont, fBox]);
+    }
+
+    ['lab2TypeSelect', 'lab2NSlider', 'lab2ASelect'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateLab2);
+      document.getElementById(id).addEventListener('change', updateLab2);
+    });
+
+    // -------------------------------------------------------------------------
+    // 5. INTERACTIVE LAB 2.3: CYCLIC INTEGRAL SOLVER
+    // -------------------------------------------------------------------------
+    function resetLab3() {
+      document.getElementById('lab3TrigSelect').value = 'sin';
+      document.getElementById('lab3ASlider').value = -1;
+      document.getElementById('lab3BSlider').value = 2;
+      updateLab3();
+    }
+
+    function updateLab3() {
+      const trig = document.getElementById('lab3TrigSelect').value;
+      let a = parseInt(document.getElementById('lab3ASlider').value, 10);
+      if (a === 0) a = 1;
+      const b = parseInt(document.getElementById('lab3BSlider').value, 10);
+
+      document.getElementById('lab3AVal').textContent = `a = ${a}`;
+      document.getElementById('lab3BVal').textContent = `b = ${b}`;
+
+      const denom = a * a + b * b;
+      document.getElementById('lab3Badge').textContent = `a² + b² = ${denom}`;
+
+      const aStr = a === 1 ? '' : (a === -1 ? '-' : `${a}`);
+      const bStr = b === 1 ? '' : `${b}`;
+      let closedForm = '';
+      if (trig === 'sin') {
+        closedForm = `I = \\dfrac{e^{${aStr}x}}{${denom}}\\Big(${a}\\sin(${bStr}x) - ${b}\\cos(${bStr}x)\\Big) + C`;
+      } else {
+        closedForm = `I = \\dfrac{e^{${aStr}x}}{${denom}}\\Big(${a}\\cos(${bStr}x) + ${b}\\sin(${bStr}x)\\Big) + C`;
+      }
+
+      const resBox = document.getElementById('lab3ResultBox');
+      resBox.innerHTML = `
+        <div><strong>Two-Step Boomerang Identity:</strong> $I = \\text{Boundary} - \\dfrac{b^2}{a^2}I \\implies \\dfrac{${denom}}{${a * a}}I = \\text{Boundary}$</div>
+        <div><strong>Closed-Form Solution:</strong></div>
+        <div>$$${closedForm}$$</div>
+      `;
+      typesetMath(resBox);
+
+      const svg = document.getElementById('lab3Svg');
+      const xMax = 4.5;
+      const f = x => Math.exp(a * 0.45 * x) * (trig === 'sin' ? Math.sin(b * x) : Math.cos(b * x));
+      const env = x => Math.exp(a * 0.45 * x);
+
+      let maxAmp = 1.2;
+      for (let i = 0; i <= 60; i++) {
+        const xv = (i / 60) * xMax;
+        maxAmp = Math.max(maxAmp, env(xv) * 1.15);
+      }
+
+      const padL = 45, padR = 25, topY = 25, botY = 225;
+      const midY = (topY + botY) / 2;
+      const mapX = x => padL + (x / xMax) * (620 - padL - padR);
+      const mapY = y => midY - (y / maxAmp) * ((botY - topY) / 2);
+
+      let curvePts = [], envTop = [], envBot = [];
+      for (let i = 0; i <= 100; i++) {
+        const xv = (i / 100) * xMax;
+        const px = mapX(xv).toFixed(1);
+        curvePts.push(`${i === 0 ? 'M' : 'L'} ${px} ${mapY(f(xv)).toFixed(1)}`);
+        envTop.push(`${i === 0 ? 'M' : 'L'} ${px} ${mapY(env(xv)).toFixed(1)}`);
+        envBot.push(`${i === 0 ? 'M' : 'L'} ${px} ${mapY(-env(xv)).toFixed(1)}`);
+      }
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${midY}" x2="${620 - padR}" y2="${midY}" stroke="#64748b" stroke-width="1.5" />
+        <line x1="${padL}" y1="${topY}" x2="${padL}" y2="${botY}" stroke="#64748b" stroke-width="1.5" />
+        <path d="${envTop.join(' ')}" fill="none" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.4" />
+        <path d="${envBot.join(' ')}" fill="none" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.4" />
+        <path d="${curvePts.join(' ')}" fill="none" stroke="#10b981" stroke-width="2.6" />
+        <text x="330" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#059669">Cyclic Recurrence Factor: 1 + (b/a)² = ${denom}/${a * a}</text>
+      `;
+    }
+
+    ['lab3TrigSelect', 'lab3ASlider', 'lab3BSlider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateLab3);
+      document.getElementById(id).addEventListener('change', updateLab3);
+    });
+
+    // -------------------------------------------------------------------------
+    // 6. INTERACTIVE LAB 2.4: REDUCTION FORMULA EXPLORER
+    // -------------------------------------------------------------------------
+    function setLab4Preset(type, n) {
+      document.getElementById('lab4TypeSelect').value = type;
+      document.getElementById('lab4NSlider').value = n;
+      updateLab4();
+    }
+
+    function updateLab4() {
+      const type = document.getElementById('lab4TypeSelect').value;
+      const n = parseInt(document.getElementById('lab4NSlider').value, 10);
+      document.getElementById('lab4NVal').textContent = `n = ${n}`;
+
+      const e = Math.E;
+      const vals = [];
+      let recTex = '';
+
+      if (type === 'sin_wallis') {
+        vals[0] = Math.PI / 2;
+        vals[1] = 1;
+        for (let k = 2; k <= 7; k++) {
+          vals[k] = ((k - 1) / k) * vals[k - 2];
+        }
+        recTex = `I_n = \\dfrac{n-1}{n} I_{n-2}, \\quad I_0 = \\dfrac{\\pi}{2},\\; I_1 = 1`;
+      } else if (type === 'xe_unit') {
+        vals[0] = e - 1;
+        for (let k = 1; k <= 7; k++) {
+          vals[k] = e - k * vals[k - 1];
+        }
+        recTex = `I_n = e - n I_{n-1}, \\quad I_0 = e - 1 \\approx 1.7183`;
+      } else {
+        vals[0] = e - 1;
+        for (let k = 1; k <= 7; k++) {
+          vals[k] = e - k * vals[k - 1];
+        }
+        recTex = `I_n = e - n I_{n-1} \\text{ (by substituting } x = e^t \\text{ or direct IBP)}, \\quad I_0 = e - 1`;
+      }
+
+      document.getElementById('lab4ValBadge').textContent = `I_${n} ≈ ${vals[n].toFixed(4)}`;
+
+      const fBox = document.getElementById('lab4FormulaBox');
+      fBox.innerHTML = `
+        <div><strong>Reduction Formula:</strong> $${recTex}$</div>
+        <div><strong>Target Value ($n = ${n}$):</strong> $I_{${n}} \\approx \\mathbf{${vals[n].toFixed(5)}}$</div>
+        <div><strong>Monotonicity Check:</strong> $0 &lt; I_{n+1} &lt; I_n$ and $\\lim_{n\\to\\infty} I_n = 0$.</div>
+      `;
+      typesetMath(fBox);
+
+      const svg = document.getElementById('lab4Svg');
+      const padL = 50, padR = 30, topY = 28, botY = 212;
+      const maxV = Math.max(...vals) * 1.15;
+
+      let bars = '';
+      for (let k = 0; k <= 7; k++) {
+        const bw = 44;
+        const gap = 22;
+        const bx = padL + 18 + k * (bw + gap);
+        const bh = Math.max(3, (vals[k] / maxV) * (botY - topY));
+        const by = botY - bh;
+        const isTarget = k === n;
+        const fill = isTarget ? '#f43f5e' : '#6366f1';
+        bars += `
+          <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="${fill}" fill-opacity="${isTarget ? '0.92' : '0.68'}" />
+          <text x="${bx + bw / 2}" y="${by - 6}" text-anchor="middle" font-size="10" font-family="JetBrains Mono" font-weight="bold" fill="${fill}">${vals[k].toFixed(2)}</text>
+          <text x="${bx + bw / 2}" y="${botY + 16}" text-anchor="middle" font-size="11" font-family="STIX Two Text, serif" font-weight="bold" fill="#64748b"><tspan font-style="italic">I</tspan><tspan dy="2" font-size="78%">${k}</tspan></text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${botY}" x2="${620 - padR}" y2="${botY}" stroke="#64748b" stroke-width="1.5" />
+        <line x1="${padL}" y1="${topY}" x2="${padL}" y2="${botY}" stroke="#64748b" stroke-width="1.5" />
+        ${bars}
+        <text x="330" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#e11d48">Highlighted Bar: Target Term I_${n} = ${vals[n].toFixed(4)}</text>
+      `;
+    }
+
+    ['lab4TypeSelect', 'lab4NSlider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateLab4);
+      document.getElementById(id).addEventListener('change', updateLab4);
+    });
+
+    // -------------------------------------------------------------------------
+    // 7. CONCEPT CHECK QUIZZES (3 MCQs AFTER EACH OF THE 4 INTERACTIVE TOOLS)
+    // -------------------------------------------------------------------------
+    const labConceptQuizzes = {
+      lab1: [
+        {
+          id: 'l1_q1',
+          tag: 'Lab 2.1 • MCQ 1',
+          q: 'To evaluate $\\int x^3 \\ln x\\,dx$ using integration by parts $\\int u\\,dv = uv - \\int v\\,du$, which choice of $u$ and $dv$ follows the LIATE priority rule?',
+          options: [
+            '$u = \\ln x,\\; dv = x^3\\,dx$',
+            '$u = x^3,\\; dv = \\ln x\\,dx$',
+            '$u = x^3 \\ln x,\\; dv = 1\\,dx$',
+            '$u = \\frac{1}{x},\\; dv = x^4\\,dx$'
+          ],
+          ans: 0,
+          hint: 'In LIATE, Logarithmic (L) comes before Algebraic (A).',
+          exploration: 'Choosing $u = \\ln x$ and $dv = x^3\\,dx$ gives $du = \\frac{1}{x}\\,dx$ and $v = \\frac{1}{4}x^4$, converting $\\int v\\,du$ into the simple power integral $\\frac{1}{4}\\int x^3\\,dx$.'
+        },
+        {
+          id: 'l1_q2',
+          tag: 'Lab 2.1 • MCQ 2',
+          q: 'Evaluate the definite integral $\\int_0^1 x e^x\\,dx$.',
+          options: ['$1$', '$e - 1$', '$e$', '$2e - 1$'],
+          ans: 0,
+          hint: 'Use $u = x$ and $dv = e^x\\,dx$, then evaluate $\\big[x e^x\\big]_0^1 - \\int_0^1 e^x\\,dx$.',
+          exploration: '$\\int_0^1 x e^x\\,dx = \\big[x e^x\\big]_0^1 - \\int_0^1 e^x\\,dx = (1\\cdot e^1 - 0) - (e^1 - e^0) = e - (e - 1) = \\mathbf{1}$.'
+        },
+        {
+          id: 'l1_q3',
+          tag: 'Lab 2.1 • MCQ 3',
+          q: 'Find $\\int x \\cos(2x)\\,dx$.',
+          options: [
+            '$\\dfrac{1}{2}x\\sin(2x) + \\dfrac{1}{4}\\cos(2x) + C$',
+            '$\\dfrac{1}{2}x\\sin(2x) - \\dfrac{1}{4}\\cos(2x) + C$',
+            '$2x\\sin(2x) + 4\\cos(2x) + C$',
+            '$-\\dfrac{1}{2}x\\sin(2x) + \\dfrac{1}{4}\\cos(2x) + C$'
+          ],
+          ans: 0,
+          hint: 'Let $u = x$ and $dv = \\cos(2x)\\,dx \\implies v = \\frac{1}{2}\\sin(2x)$. Watch the double minus sign!',
+          exploration: '$\\int x\\cos(2x)\\,dx = \\frac{1}{2}x\\sin(2x) - \\int \\frac{1}{2}\\sin(2x)\\,dx = \\mathbf{\\dfrac{1}{2}x\\sin(2x) + \\dfrac{1}{4}\\cos(2x) + C}$.'
+        }
+      ],
+      lab2: [
+        {
+          id: 'l2_q1',
+          tag: 'Lab 2.2 • MCQ 1',
+          q: 'How many times must integration by parts be applied to evaluate $\\int (2x^3 - 5x + 1) e^{-3x}\\,dx$?',
+          options: ['$3$ times', '$2$ times', '$4$ times', '$1$ time'],
+          ans: 0,
+          hint: 'The polynomial degree is $3$; each application of IBP lowers the degree by $1$.',
+          exploration: 'Since $u = 2x^3 - 5x + 1$ has degree $3$, differentiating $u$ three times reduces it to a constant ($12$), requiring $\\mathbf{3}$ applications of integration by parts.'
+        },
+        {
+          id: 'l2_q2',
+          tag: 'Lab 2.2 • MCQ 2',
+          q: 'Evaluate $\\int (\\ln x)^2\\,dx$ ($x &gt; 0$).',
+          options: [
+            '$x(\\ln x)^2 - 2x\\ln x + 2x + C$',
+            '$x(\\ln x)^2 - 2x\\ln x - 2x + C$',
+            '$\\dfrac{1}{3}(\\ln x)^3 + C$',
+            '$2x\\ln x - 2x + C$'
+          ],
+          ans: 0,
+          hint: 'Set $u = (\\ln x)^2$ and $dv = 1\\,dx$, then apply $\\int \\ln x\\,dx = x\\ln x - x$.',
+          exploration: 'With $u = (\\ln x)^2$ and $dv = 1\\,dx$, $\\int (\\ln x)^2\\,dx = x(\\ln x)^2 - 2\\int \\ln x\\,dx = \\mathbf{x(\\ln x)^2 - 2x\\ln x + 2x + C}$.'
+        },
+        {
+          id: 'l2_q3',
+          tag: 'Lab 2.2 • MCQ 3',
+          q: 'Find $\\int x^2 e^{-x}\\,dx$.',
+          options: [
+            '$-e^{-x}(x^2 + 2x + 2) + C$',
+            '$e^{-x}(x^2 - 2x + 2) + C$',
+            '$-e^{-x}(x^2 - 2x + 2) + C$',
+            '$-e^{-x}(x^2 + 2x - 2) + C$'
+          ],
+          ans: 0,
+          hint: 'Using the Tabular DI method: signs $+, -, +$, derivatives $x^2, 2x, 2$, integrals $-e^{-x}, e^{-x}, -e^{-x}$.',
+          exploration: '$\\int x^2 e^{-x}\\,dx = (+x^2)(-e^{-x}) - (2x)(e^{-x}) + (2)(-e^{-x}) + C = \\mathbf{-e^{-x}(x^2 + 2x + 2) + C}$.'
+        }
+      ],
+      lab3: [
+        {
+          id: 'l3_q1',
+          tag: 'Lab 2.3 • MCQ 1',
+          q: 'Evaluate $\\int e^x \\sin x\\,dx$.',
+          options: [
+            '$\\dfrac{1}{2}e^x(\\sin x - \\cos x) + C$',
+            '$\\dfrac{1}{2}e^x(\\sin x + \\cos x) + C$',
+            '$e^x(\\sin x - \\cos x) + C$',
+            '$\\dfrac{1}{2}e^x(\\cos x - \\sin x) + C$'
+          ],
+          ans: 0,
+          hint: 'Apply IBP twice to $I = \\int e^x \\sin x\\,dx$ to get $I = e^x\\sin x - e^x\\cos x - I$.',
+          exploration: '$I = e^x\\sin x - \\int e^x\\cos x\\,dx = e^x\\sin x - (e^x\\cos x + I) \\implies 2I = e^x(\\sin x - \\cos x) \\implies I = \\mathbf{\\dfrac{1}{2}e^x(\\sin x - \\cos x) + C}$.'
+        },
+        {
+          id: 'l3_q2',
+          tag: 'Lab 2.3 • MCQ 2',
+          q: 'When evaluating $I = \\int e^{2x}\\cos(3x)\\,dx$ by parts twice, the original integral $I$ reappears on the right-hand side as $I = \\text{Boundary Terms} - k I$. What is the value of $k$?',
+          options: ['$\\dfrac{9}{4}$', '$\\dfrac{4}{9}$', '$\\dfrac{3}{2}$', '$\\dfrac{13}{4}$'],
+          ans: 0,
+          hint: 'If $u = e^{2x}$ is differentiated twice, each step divides by $3$ when integrating $\\cos(3x)$ and $\\sin(3x)$.',
+          exploration: 'Choosing $u = e^{2x}$ twice brings out factors of $\\frac{2}{3}$ twice, giving $k = \\left(\\frac{2}{3}\\right)^2$ if $u = \\cos 3x$ or $\\left(\\frac{3}{2}\\right)^2 = \\mathbf{\\dfrac{9}{4}}$ if $u = \\cos 3x$ with $dv = e^{2x}\\,dx$.'
+        },
+        {
+          id: 'l3_q3',
+          tag: 'Lab 2.3 • MCQ 3',
+          q: 'Which trigonometric identity is used after applying integration by parts once to $\\int \\sec^3 x\\,dx = \\int \\sec x \\cdot \\sec^2 x\\,dx$?',
+          options: [
+            '$\\tan^2 x = \\sec^2 x - 1$',
+            '$\\sin^2 x + \\cos^2 x = 1$',
+            '$\\sec^2 x = 1 - \\tan^2 x$',
+            '$\\tan(2x) = \\dfrac{2\\tan x}{1 - \\tan^2 x}$'
+          ],
+          ans: 0,
+          hint: 'With $u = \\sec x$ and $dv = \\sec^2 x\\,dx$, the remaining integral is $\\int \\sec x \\tan^2 x\\,dx$.',
+          exploration: 'Replacing $\\tan^2 x$ by $\\sec^2 x - 1$ turns $\\int \\sec x \\tan^2 x\\,dx$ into $\\int \\sec^3 x\\,dx - \\int \\sec x\\,dx$, allowing us to solve for $\\int \\sec^3 x\\,dx$.'
+        }
+      ],
+      lab4: [
+        {
+          id: 'l4_q1',
+          tag: 'Lab 2.4 • MCQ 1',
+          q: 'Let $I_n = \\int_0^1 x^n e^x\\,dx$ for $n \\ge 0$. Given that $I_n = e - n I_{n-1}$ and $I_0 = e - 1$, find $I_2$.',
+          options: ['$e - 2$', '$2 - e$', '$2e - 5$', '$3 - e$'],
+          ans: 0,
+          hint: 'First compute $I_1 = e - 1\\cdot I_0$, then compute $I_2 = e - 2\\cdot I_1$.',
+          exploration: '$I_1 = e - (e - 1) = 1$. Then $I_2 = e - 2(1) = \\mathbf{e - 2}$.'
+        },
+        {
+          id: 'l4_q2',
+          tag: 'Lab 2.4 • MCQ 2',
+          q: 'Using the Wallis reduction formula $I_n = \\int_0^{\\pi/2} \\sin^n x\\,dx = \\dfrac{n-1}{n} I_{n-2}$ ($n \\ge 2$) with $I_1 = 1$, find $\\int_0^{\\pi/2} \\sin^5 x\\,dx$.',
+          options: ['$\\dfrac{8}{15}$', '$\\dfrac{3\\pi}{16}$', '$\\dfrac{4}{15}$', '$\\dfrac{2}{3}$'],
+          ans: 0,
+          hint: 'Compute $I_3 = \\frac{2}{3} I_1$, then $I_5 = \\frac{4}{5} I_3$.',
+          exploration: '$I_3 = \\frac{2}{3}(1) = \\frac{2}{3}$, and $I_5 = \\frac{4}{5}\\left(\\frac{2}{3}\\right) = \\mathbf{\\dfrac{8}{15}}$.'
+        },
+        {
+          id: 'l4_q3',
+          tag: 'Lab 2.4 • MCQ 3',
+          q: 'Let $I_n = \\int_1^e (\\ln x)^n\\,dx$ for integers $n \\ge 1$. Which reduction relation holds?',
+          options: [
+            '$I_n = e - n I_{n-1}$',
+            '$I_n = e + n I_{n-1}$',
+            '$I_n = 1 - n I_{n-1}$',
+            '$I_n = \\dfrac{e}{n} - I_{n-1}$'
+          ],
+          ans: 0,
+          hint: 'Set $u = (\\ln x)^n$ and $dv = 1\\,dx$, then evaluate $\\big[x(\\ln x)^n\\big]_1^e$.',
+          exploration: '$I_n = \\big[x(\\ln x)^n\\big]_1^e - \\int_1^e x \\cdot n(\\ln x)^{n-1}\\frac{1}{x}\\,dx = (e\\cdot 1^n - 0) - n I_{n-1} = \\mathbf{e - n I_{n-1}}$.'
+        }
+      ]
+    };
+
+    // -------------------------------------------------------------------------
+    // 8. CHAPTER 03: GRADED EXAMPLES & EXERCISES (WITH HINTS, SOLUTIONS & MS)
+    // -------------------------------------------------------------------------
+    const gradedExercises = [
+      {
+        id: 'ex_lvl1',
+        level: 'Level 1 • Foundation (Algebraic × Exponential & Logarithmic)',
+        marks: '5 Marks',
+        title: 'Graded Example 1: Single-Step IBP & Definite Evaluation',
+        problem: '(a) Find $\\displaystyle \\int (3x - 2) e^{2x}\\,dx$.<br/>(b) Evaluate $\\displaystyle \\int_1^{e^2} x^2 \\ln x\\,dx$.',
+        hint: '(a) Let $u = 3x - 2$ and $dv = e^{2x}\\,dx$.<br/>(b) By LIATE, choose $u = \\ln x$ and $dv = x^2\\,dx$.',
+        solution: `
+          <p><strong>(a)</strong> Let $u = 3x - 2$ and $dv = e^{2x}\\,dx$. Then $du = 3\\,dx$ and $v = \\dfrac{1}{2}e^{2x}$.
+          $$\\begin{aligned}
+          \\int (3x - 2)e^{2x}\\,dx &= \\frac{1}{2}(3x - 2)e^{2x} - \\int \\frac{3}{2}e^{2x}\\,dx \\\\
+          &= \\frac{1}{2}(3x - 2)e^{2x} - \\frac{3}{4}e^{2x} + C \\\\
+          &= \\mathbf{\\frac{1}{4}(6x - 7)e^{2x} + C}.
+          \\end{aligned}$$</p>
+          <p><strong>(b)</strong> Let $u = \\ln x$ and $dv = x^2\\,dx$. Then $du = \\dfrac{1}{x}\\,dx$ and $v = \\dfrac{1}{3}x^3$.
+          $$\\begin{aligned}
+          \\int_1^{e^2} x^2 \\ln x\\,dx &= \\left[\\frac{1}{3}x^3 \\ln x\\right]_1^{e^2} - \\int_1^{e^2} \\frac{1}{3}x^2\\,dx \\\\
+          &= \\frac{1}{3}e^6(2) - 0 - \\left[\\frac{1}{9}x^3\\right]_1^{e^2} \\\\
+          &= \\frac{2}{3}e^6 - \\frac{1}{9}(e^6 - 1) = \\mathbf{\\frac{5e^6 + 1}{9}}.
+          \\end{aligned}$$</p>
+        `,
+        markingScheme: [
+          ['(a) Applying IBP with $u = 3x - 2$ and $dv = e^{2x}\\,dx$', '1M'],
+          ['Obtaining $\\frac{1}{4}(6x - 7)e^{2x} + C$ (with $+C$)', '1A'],
+          ['(b) Applying IBP with $u = \\ln x$ and $dv = x^2\\,dx$', '1M'],
+          ['Evaluating boundary term $\\frac{2}{3}e^6$ and $\\int_1^{e^2} \\frac{1}{3}x^2\\,dx$', '1M'],
+          ['$\\dfrac{5e^6 + 1}{9}$', '1A']
+        ]
+      },
+      {
+        id: 'ex_lvl2',
+        level: 'Level 2 • Intermediate (Repeated IBP & Cyclic Boomerang)',
+        marks: '7 Marks',
+        title: 'Graded Example 2: Repeated IBP & Cyclic Exponential-Trig Integral',
+        problem: '(a) Find $\\displaystyle \\int x^2 \\sin(3x)\\,dx$.<br/>(b) Find $\\displaystyle \\int e^{-2x} \\cos x\\,dx$.',
+        hint: '(a) Apply IBP twice, differentiating $x^2 \\to 2x \\to 2$.<br/>(b) Let $I = \\int e^{-2x}\\cos x\\,dx$ and apply IBP twice keeping $u = e^{-2x}$ (or $u = \\cos x$).',
+        solution: `
+          <p><strong>(a)</strong> First IBP ($u = x^2$, $dv = \\sin 3x\\,dx \\implies v = -\\frac{1}{3}\\cos 3x$):
+          $$\\int x^2 \\sin 3x\\,dx = -\\frac{1}{3}x^2\\cos 3x + \\frac{2}{3}\\int x\\cos 3x\\,dx.$$
+          Second IBP ($u = x$, $dv = \\cos 3x\\,dx \\implies v = \\frac{1}{3}\\sin 3x$):
+          $$\\begin{aligned}
+          \\int x^2 \\sin 3x\\,dx &= -\\frac{1}{3}x^2\\cos 3x + \\frac{2}{3}\\left(\\frac{1}{3}x\\sin 3x - \\frac{1}{3}\\int \\sin 3x\\,dx\\right) \\\\
+          &= \\mathbf{-\\frac{1}{3}x^2\\cos 3x + \\frac{2}{9}x\\sin 3x + \\frac{2}{27}\\cos 3x + C}.
+          \\end{aligned}$$</p>
+          <p><strong>(b)</strong> Let $I = \\int e^{-2x}\\cos x\\,dx$. Using $u = e^{-2x}, dv = \\cos x\\,dx$:
+          $$I = e^{-2x}\\sin x + 2\\int e^{-2x}\\sin x\\,dx.$$
+          Applying IBP again with $u = e^{-2x}, dv = \\sin x\\,dx$:
+          $$I = e^{-2x}\\sin x + 2\\left(-e^{-2x}\\cos x - 2\\int e^{-2x}\\cos x\\,dx\\right) = e^{-2x}(\\sin x - 2\\cos x) - 4I.$$
+          Thus $5I = e^{-2x}(\\sin x - 2\\cos x) \\implies \\mathbf{I = \\dfrac{1}{5}e^{-2x}(\\sin x - 2\\cos x) + C}$.</p>
+        `,
+        markingScheme: [
+          ['(a) First IBP step reducing $x^2$ to $x$', '1M'],
+          ['Second IBP step reducing $x$ to constant', '1M'],
+          ['$-\\frac{1}{3}x^2\\cos 3x + \\frac{2}{9}x\\sin 3x + \\frac{2}{27}\\cos 3x + C$', '1A'],
+          ['(b) First IBP step on $I = \\int e^{-2x}\\cos x\\,dx$', '1M'],
+          ['Second IBP step recovering $-4I$', '2M'],
+          ['$\\dfrac{1}{5}e^{-2x}(\\sin x - 2\\cos x) + C$', '1A']
+        ]
+      },
+      {
+        id: 'ex_lvl3',
+        level: 'Level 3 • DSE M2 Section B (Substitution + IBP & Volume of Revolution)',
+        marks: '8 Marks',
+        title: 'Graded Exercise 3: Substitution-First IBP & Solid of Revolution',
+        problem: '(a) Using the substitution $u = \\sqrt{x}$, find $\\displaystyle \\int \\cos\\sqrt{x}\\,dx$.<br/>(b) Let $R$ be the region bounded by the curve $y = \\sqrt{x}e^{-x}$, the $x$-axis, and the vertical line $x = 2$. Find the volume of the solid generated when $R$ is revolved completely about the $x$-axis.',
+        hint: '(a) $x = u^2 \\implies dx = 2u\\,du$, transforming the integral into $\\int 2u\\cos u\\,du$.<br/>(b) By the disc method, $V = \\pi \\int_0^2 y^2\\,dx = \\pi \\int_0^2 x e^{-2x}\\,dx$.',
+        solution: `
+          <p><strong>(a)</strong> Let $u = \\sqrt{x}$, so $x = u^2$ and $dx = 2u\\,du$.
+          $$\\begin{aligned}
+          \\int \\cos\\sqrt{x}\\,dx &= \\int 2u\\cos u\\,du \\\\
+          &= 2u\\sin u - \\int 2\\sin u\\,du \\\\
+          &= 2u\\sin u + 2\\cos u + C = \\mathbf{2\\sqrt{x}\\sin\\sqrt{x} + 2\\cos\\sqrt{x} + C}.
+          \\end{aligned}$$</p>
+          <p><strong>(b)</strong> Volume of revolution about the $x$-axis:
+          $$V = \\pi \\int_0^2 \\left(\\sqrt{x}e^{-x}\\right)^2\\,dx = \\pi \\int_0^2 x e^{-2x}\\,dx.$$
+          Using IBP ($u = x$, $dv = e^{-2x}\\,dx \\implies v = -\\frac{1}{2}e^{-2x}$):
+          $$\\begin{aligned}
+          V &= \\pi \\left( \\left[-\\frac{1}{2}x e^{-2x}\\right]_0^2 + \\frac{1}{2}\\int_0^2 e^{-2x}\\,dx \\right) \\\\
+          &= \\pi \\left( -e^{-4} + \\left[-\\frac{1}{4}e^{-2x}\\right]_0^2 \\right) \\\\
+          &= \\pi \\left( -e^{-4} - \\frac{1}{4}e^{-4} + \\frac{1}{4} \\right) = \\mathbf{\\frac{\\pi}{4}(1 - 5e^{-4})}.
+          \\end{aligned}$$</p>
+        `,
+        markingScheme: [
+          ['(a) Substitution $u = \\sqrt{x} \\implies dx = 2u\\,du$', '1M'],
+          ['Applying IBP to $\\int 2u\\cos u\\,du$', '1M'],
+          ['$2\\sqrt{x}\\sin\\sqrt{x} + 2\\cos\\sqrt{x} + C$', '1A'],
+          ['(b) Disc method formula $V = \\pi \\int_0^2 x e^{-2x}\\,dx$', '1M'],
+          ['Applying IBP correctly on $\\int_0^2 x e^{-2x}\\,dx$', '2M'],
+          ['Substituting limits $0$ and $2$', '1M'],
+          ['$\\dfrac{\\pi}{4}(1 - 5e^{-4})$', '1A']
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 9. CHAPTER 04: HKAL & HKDSE M2 PAST PAPER CONVENTIONAL QUESTIONS (1997–2026)
+    // -------------------------------------------------------------------------
+    const dsePaper1Questions = [
+      {
+        year: 'HKAL Pure Maths 1998 Paper 1 Q4',
+        marks: '6 Marks',
+        topic: 'Reduction Formula ($I_n = \\int_0^{\\pi/2} \\cos^n x\\,dx$)',
+        q: 'For each non-negative integer $n$, let $I_n = \\displaystyle \\int_0^{\\pi/2} \\cos^n x\\,dx$.<br/>(a) Prove that $n I_n = (n - 1) I_{n-2}$ for all integers $n \\ge 2$.<br/>(b) Hence evaluate $\\displaystyle \\int_0^{\\pi/2} \\cos^6 x\\,dx$.',
+        hint: '(a) Write $\\cos^n x = \\cos^{n-1} x \\cdot \\cos x$, set $u = \\cos^{n-1} x$ and $dv = \\cos x\\,dx$, and use $\\sin^2 x = 1 - \\cos^2 x$.<br/>(b) Apply the recurrence $I_6 \\to I_4 \\to I_2 \\to I_0$, where $I_0 = \\frac{\\pi}{2}$.',
+        solution: `
+          <p><strong>(a)</strong> For $n \\ge 2$, let $u = \\cos^{n-1} x$ and $dv = \\cos x\\,dx$. Then $du = -(n-1)\\cos^{n-2} x \\sin x\\,dx$ and $v = \\sin x$.
+          $$\\begin{aligned}
+          I_n &= \\Big[\\cos^{n-1} x \\sin x\\Big]_0^{\\pi/2} + (n - 1)\\int_0^{\\pi/2} \\cos^{n-2} x \\sin^2 x\\,dx \\\\
+          &= 0 + (n - 1)\\int_0^{\\pi/2} \\cos^{n-2} x (1 - \\cos^2 x)\\,dx \\\\
+          &= (n - 1)I_{n-2} - (n - 1)I_n.
+          \\end{aligned}$$
+          Rearranging gives $I_n + (n - 1)I_n = (n - 1)I_{n-2} \\implies \\mathbf{n I_n = (n - 1) I_{n-2}}$.</p>
+          <p><strong>(b)</strong> Since $I_0 = \\int_0^{\\pi/2} 1\\,dx = \\dfrac{\\pi}{2}$:
+          $$I_6 = \\frac{5}{6} I_4 = \\frac{5}{6} \\cdot \\frac{3}{4} I_2 = \\frac{5}{6} \\cdot \\frac{3}{4} \\cdot \\frac{1}{2} I_0 = \\frac{15}{48}\\left(\\frac{\\pi}{2}\\right) = \\mathbf{\\frac{5\\pi}{32}}.$$</p>
+        `,
+        markingScheme: [
+          ['(a) Splitting $\\cos^n x = \\cos^{n-1}x \\cos x$ and applying IBP', '1M'],
+          ['Boundary term $\\big[\\cos^{n-1}x\\sin x\\big]_0^{\\pi/2} = 0$', '1M'],
+          ['Using $\\sin^2 x = 1 - \\cos^2 x$ to obtain $(n-1)(I_{n-2} - I_n)$', '1M'],
+          ['Completing proof $n I_n = (n - 1) I_{n-2}$', '1A'],
+          ['(b) Applying reduction chain with $I_0 = \\frac{\\pi}{2}$', '1M'],
+          ['$\\dfrac{5\\pi}{32}$', '1A']
+        ]
+      },
+      {
+        year: 'HKAL Applied Maths 2003 Paper 2 Q3',
+        marks: '6 Marks',
+        topic: 'Cyclic Integral & Definite Bounds ($\\int_0^\\pi e^{-x}\\sin 2x\\,dx$)',
+        q: '(a) Find $\\displaystyle \\int e^{-x} \\sin(2x)\\,dx$.<br/>(b) Hence evaluate $\\displaystyle \\int_0^\\pi e^{-x} \\sin(2x)\\,dx$.',
+        hint: '(a) Apply IBP twice to $I = \\int e^{-x}\\sin(2x)\\,dx$.<br/>(b) Substitute $x = \\pi$ and $x = 0$, noting $\\sin(2\\pi) = 0$ and $\\cos(2\\pi) = 1$.',
+        solution: `
+          <p><strong>(a)</strong> Let $I = \\int e^{-x}\\sin(2x)\\,dx$. Using $u = e^{-x}$ and $dv = \\sin(2x)\\,dx$:
+          $$I = -\\frac{1}{2}e^{-x}\\cos(2x) - \\frac{1}{2}\\int e^{-x}\\cos(2x)\\,dx.$$
+          Applying IBP again with $u = e^{-x}$ and $dv = \\cos(2x)\\,dx$:
+          $$I = -\\frac{1}{2}e^{-x}\\cos(2x) - \\frac{1}{2}\\left(\\frac{1}{2}e^{-x}\\sin(2x) + \\frac{1}{2}I\\right) = -\\frac{1}{4}e^{-x}(\\sin 2x + 2\\cos 2x) - \\frac{1}{4}I.$$
+          Thus $\\frac{5}{4}I = -\\frac{1}{4}e^{-x}(\\sin 2x + 2\\cos 2x) \\implies \\mathbf{I = -\\dfrac{1}{5}e^{-x}(\\sin 2x + 2\\cos 2x) + C}$.</p>
+          <p><strong>(b)</strong>
+          $$\\int_0^\\pi e^{-x}\\sin(2x)\\,dx = \\left[-\\frac{1}{5}e^{-x}(\\sin 2x + 2\\cos 2x)\\right]_0^\\pi = -\\frac{1}{5}e^{-\\pi}(0 + 2) - \\left(-\\frac{1}{5}(1)(0 + 2)\\right) = \\mathbf{\\frac{2}{5}(1 - e^{-\\pi})}.$$</p>
+        `,
+        markingScheme: [
+          ['(a) First IBP step', '1M'],
+          ['Second IBP step recovering $-\\frac{1}{4}I$', '2M'],
+          ['$-\\dfrac{1}{5}e^{-x}(\\sin 2x + 2\\cos 2x) + C$', '1A'],
+          ['(b) Substituting limits $0$ and $\\pi$', '1M'],
+          ['$\\dfrac{2}{5}(1 - e^{-\\pi})$', '1A']
+        ]
+      },
+      {
+        year: 'HKAL Pure Maths 2008 Paper 1 Q5',
+        marks: '6 Marks',
+        topic: 'Logarithmic Power Reduction ($I_n = \\int_1^e (\\ln x)^n\\,dx$)',
+        q: 'Let $I_n = \\displaystyle \\int_1^e (\\ln x)^n\\,dx$ for all non-negative integers $n$.<br/>(a) Show that $I_n = e - n I_{n-1}$ for all positive integers $n$.<br/>(b) Find the exact value of $\\displaystyle \\int_1^e (\\ln x)^3\\,dx$.',
+        hint: '(a) Set $u = (\\ln x)^n$ and $dv = 1\\,dx$.<br/>(b) Start from $I_0 = \\int_1^e 1\\,dx = e - 1$ and step up to $I_3$.',
+        solution: `
+          <p><strong>(a)</strong> For $n \\ge 1$, let $u = (\\ln x)^n$ and $dv = 1\\,dx$. Then $du = n(\\ln x)^{n-1}\\frac{1}{x}\\,dx$ and $v = x$.
+          $$I_n = \\Big[x(\\ln x)^n\\Big]_1^e - \\int_1^e x \\cdot n(\\ln x)^{n-1}\\frac{1}{x}\\,dx = (e\\cdot 1^n - 1\\cdot 0^n) - n I_{n-1} = \\mathbf{e - n I_{n-1}}.$$</p>
+          <p><strong>(b)</strong> $I_0 = \\int_1^e 1\\,dx = e - 1$.<br/>
+          $I_1 = e - 1(e - 1) = 1$.<br/>
+          $I_2 = e - 2(1) = e - 2$.<br/>
+          $I_3 = e - 3(e - 2) = \\mathbf{6 - 2e}$.</p>
+        `,
+        markingScheme: [
+          ['(a) Applying IBP with $u = (\\ln x)^n$ and $dv = 1\\,dx$', '1M'],
+          ['Evaluating boundary term $\\big[x(\\ln x)^n\\big]_1^e = e$', '1M'],
+          ['Completing proof $I_n = e - n I_{n-1}$', '1A'],
+          ['(b) Computing $I_0 = e - 1$, $I_1 = 1$, $I_2 = e - 2$', '2M'],
+          ['$6 - 2e$', '1A']
+        ]
+      },
+      {
+        year: 'HKDSE M2 Sample Paper Q8',
+        marks: '6 Marks',
+        topic: 'Algebraic × Trigonometric ($\\int x^2 \\cos x\\,dx$)',
+        q: '(a) Find $\\displaystyle \\int x \\sin x\\,dx$.<br/>(b) Using (a), evaluate $\\displaystyle \\int_0^{\\pi/2} x^2 \\cos x\\,dx$.',
+        hint: '(a) Set $u = x$ and $dv = \\sin x\\,dx$.<br/>(b) Set $u = x^2$ and $dv = \\cos x\\,dx$, then substitute your result from (a)!',
+        solution: `
+          <p><strong>(a)</strong> Let $u = x$ and $dv = \\sin x\\,dx$ ($du = dx, v = -\\cos x$).
+          $$\\int x \\sin x\\,dx = -x\\cos x + \\int \\cos x\\,dx = \\mathbf{-x\\cos x + \\sin x + C}.$$</p>
+          <p><strong>(b)</strong> Let $u = x^2$ and $dv = \\cos x\\,dx$ ($du = 2x\\,dx, v = \\sin x$).
+          $$\\begin{aligned}
+          \\int_0^{\\pi/2} x^2 \\cos x\\,dx &= \\Big[x^2 \\sin x\\Big]_0^{\\pi/2} - 2\\int_0^{\\pi/2} x\\sin x\\,dx \\\\
+          &= \\frac{\\pi^2}{4}(1) - 0 - 2\\Big[-x\\cos x + \\sin x\\Big]_0^{\\pi/2} \\\\
+          &= \\frac{\\pi^2}{4} - 2\\big[(0 + 1) - (0 + 0)\\big] = \\mathbf{\\frac{\\pi^2}{4} - 2}.
+          \\end{aligned}$$</p>
+        `,
+        markingScheme: [
+          ['(a) Applying IBP to $\\int x\\sin x\\,dx$', '1M'],
+          ['$-x\\cos x + \\sin x + C$', '1A'],
+          ['(b) Applying IBP with $u = x^2, dv = \\cos x\\,dx$', '1M'],
+          ['Using result from (a) and evaluating limits', '2M'],
+          ['$\\dfrac{\\pi^2}{4} - 2$', '1A']
+        ]
+      },
+      {
+        year: 'HKDSE M2 2013 Q7',
+        marks: '6 Marks',
+        topic: 'Logarithmic Rational Integrand ($\\int \\dfrac{\\ln x}{x^2}\\,dx$)',
+        q: '(a) Find $\\displaystyle \\int \\frac{\\ln x}{x^2}\\,dx$.<br/>(b) Evaluate $\\displaystyle \\int_1^e \\frac{\\ln(x^3)}{x^2}\\,dx$.',
+        hint: '(a) By LIATE, choose $u = \\ln x$ and $dv = x^{-2}\\,dx \\implies v = -x^{-1}$.<br/>(b) Use $\\ln(x^3) = 3\\ln x$ and apply part (a).',
+        solution: `
+          <p><strong>(a)</strong> Let $u = \\ln x$ and $dv = x^{-2}\\,dx$. Then $du = \\dfrac{1}{x}\\,dx$ and $v = -\\dfrac{1}{x}$.
+          $$\\int \\frac{\\ln x}{x^2}\\,dx = -\\frac{\\ln x}{x} + \\int \\frac{1}{x^2}\\,dx = \\mathbf{-\\frac{\\ln x}{x} - \\frac{1}{x} + C}.$$</p>
+          <p><strong>(b)</strong> Since $\\ln(x^3) = 3\\ln x$:
+          $$\\int_1^e \\frac{\\ln(x^3)}{x^2}\\,dx = 3\\left[-\\frac{\\ln x + 1}{x}\\right]_1^e = 3\\left(-\\frac{2}{e} - (-1)\\right) = \\mathbf{3 - \\frac{6}{e}}.$$</p>
+        `,
+        markingScheme: [
+          ['(a) Applying IBP with $u = \\ln x$ and $dv = x^{-2}\\,dx$', '1M'],
+          ['Integrating $\\int x^{-2}\\,dx = -x^{-1}$', '1M'],
+          ['$-\\dfrac{\\ln x}{x} - \\dfrac{1}{x} + C$', '1A'],
+          ['(b) Using $\\ln(x^3) = 3\\ln x$ and substituting limits $1$ and $e$', '2M'],
+          ['$3 - \\dfrac{6}{e}$', '1A']
+        ]
+      },
+      {
+        year: 'HKDSE M2 2016 Q6',
+        marks: '6 Marks',
+        topic: 'Definite IBP with Exponential ($\\int_0^1 (2x + 1)e^{-x}\\,dx$)',
+        q: '(a) Find $\\displaystyle \\int (2x + 1) e^{-x}\\,dx$.<br/>(b) Find the area of the region bounded by the curve $y = (2x + 1)e^{-x}$, the $x$-axis, the $y$-axis, and the line $x = 1$.',
+        hint: '(a) Let $u = 2x + 1$ and $dv = e^{-x}\\,dx \\implies v = -e^{-x}$.<br/>(b) Since $(2x+1)e^{-x} &gt; 0$ on $[0, 1]$, Area $= \\int_0^1 (2x+1)e^{-x}\\,dx$.',
+        solution: `
+          <p><strong>(a)</strong> Let $u = 2x + 1$ and $dv = e^{-x}\\,dx$ ($du = 2\\,dx, v = -e^{-x}$).
+          $$\\int (2x + 1)e^{-x}\\,dx = -(2x + 1)e^{-x} + 2\\int e^{-x}\\,dx = -(2x + 1)e^{-x} - 2e^{-x} + C = \\mathbf{-(2x + 3)e^{-x} + C}.$$</p>
+          <p><strong>(b)</strong> Since $y &gt; 0$ for all $x \\in [0, 1]$, the required area is:
+          $$\\text{Area} = \\Big[-(2x + 3)e^{-x}\\Big]_0^1 = -5e^{-1} - (-3e^0) = \\mathbf{3 - \\frac{5}{e}}.$$</p>
+        `,
+        markingScheme: [
+          ['(a) Applying IBP with $u = 2x + 1$ and $dv = e^{-x}\\,dx$', '1M'],
+          ['Integrating $2\\int e^{-x}\\,dx = -2e^{-x}$', '1M'],
+          ['$-(2x + 3)e^{-x} + C$', '1A'],
+          ['(b) Setting up definite integral $\\int_0^1 (2x+1)e^{-x}\\,dx$', '1M'],
+          ['Evaluating at limits $0$ and $1$', '1M'],
+          ['$3 - \\dfrac{5}{e}$', '1A']
+        ]
+      },
+      {
+        year: 'HKDSE M2 2019 Q8',
+        marks: '7 Marks',
+        topic: 'Derivative-Integral Identity & IBP ($\\int \\ln(x^2 + 1)\\,dx$)',
+        q: '(a) Using integration by parts, find $\\displaystyle \\int \\ln(x^2 + 1)\\,dx$.<br/>(b) Hence evaluate $\\displaystyle \\int_0^1 \\ln(x^2 + 1)\\,dx$.',
+        hint: '(a) Set $u = \\ln(x^2 + 1)$ and $dv = 1\\,dx$. Then use polynomial long division $\\dfrac{2x^2}{x^2 + 1} = 2 - \\dfrac{2}{x^2 + 1}$.<br/>(b) Recall $\\int_0^1 \\dfrac{1}{x^2 + 1}\\,dx = \\left[\\tan^{-1} x\\right]_0^1 = \\dfrac{\\pi}{4}$ (via $x = \\tan\\theta$).',
+        solution: `
+          <p><strong>(a)</strong> Let $u = \\ln(x^2 + 1)$ and $dv = 1\\,dx$. Then $du = \\dfrac{2x}{x^2 + 1}\\,dx$ and $v = x$.
+          $$\\begin{aligned}
+          \\int \\ln(x^2 + 1)\\,dx &= x\\ln(x^2 + 1) - \\int \\frac{2x^2}{x^2 + 1}\\,dx \\\\
+          &= x\\ln(x^2 + 1) - \\int \\left(2 - \\frac{2}{x^2 + 1}\\right)dx \\\\
+          &= \\mathbf{x\\ln(x^2 + 1) - 2x + 2\\tan^{-1} x + C}.
+          \\end{aligned}$$</p>
+          <p><strong>(b)</strong> Evaluating from $x = 0$ to $x = 1$ (using $x = \\tan\\theta$ for $\\int_0^1 \\frac{1}{x^2+1}\\,dx = \\frac{\\pi}{4}$):
+          $$\\int_0^1 \\ln(x^2 + 1)\\,dx = \\Big[x\\ln(x^2 + 1) - 2x + 2\\tan^{-1} x\\Big]_0^1 = 1\\cdot\\ln 2 - 2 + 2\\left(\\frac{\\pi}{4}\\right) - 0 = \\mathbf{\\ln 2 + \\frac{\\pi}{2} - 2}.$$</p>
+        `,
+        markingScheme: [
+          ['(a) Applying IBP with $u = \\ln(x^2 + 1)$ and $dv = 1\\,dx$', '1M'],
+          ['Splitting $\\dfrac{2x^2}{x^2 + 1} = 2 - \\dfrac{2}{x^2 + 1}$', '1M'],
+          ['$x\\ln(x^2 + 1) - 2x + 2\\tan^{-1} x + C$', '1A'],
+          ['(b) Substituting $x = \\tan\\theta$ to evaluate $\\int_0^1 \\frac{1}{x^2+1}\\,dx = \\frac{\\pi}{4}$', '2M'],
+          ['$\\ln 2 + \\dfrac{\\pi}{2} - 2$', '2A']
+        ]
+      },
+      {
+        year: 'HKDSE M2 2022 Q9',
+        marks: '7 Marks',
+        topic: 'Substitution + IBP ($\\int \\sin(\\ln x)\\,dx$)',
+        q: '(a) Find $\\displaystyle \\int e^t \\sin t\\,dt$.<br/>(b) Using (a) and a suitable substitution, evaluate $\\displaystyle \\int_1^{e^\\pi} \\sin(\\ln x)\\,dx$.',
+        hint: '(a) Cyclic IBP twice gives $\\frac{1}{2}e^t(\\sin t - \\cos t) + C$.<br/>(b) Let $t = \\ln x$, so $x = e^t$ and $dx = e^t\\,dt$, with limits $t = 0$ to $t = \\pi$.',
+        solution: `
+          <p><strong>(a)</strong> Let $I = \\int e^t\\sin t\\,dt$. Applying IBP twice:
+          $$I = e^t\\sin t - \\int e^t\\cos t\\,dt = e^t\\sin t - \\left(e^t\\cos t + I\\right) \\implies \\mathbf{I = \\frac{1}{2}e^t(\\sin t - \\cos t) + C}.$$</p>
+          <p><strong>(b)</strong> Let $t = \\ln x$, so $x = e^t$ and $dx = e^t\\,dt$. When $x = 1, t = 0$; when $x = e^\\pi, t = \\pi$.
+          $$\\begin{aligned}
+          \\int_1^{e^\\pi} \\sin(\\ln x)\\,dx &= \\int_0^\\pi e^t \\sin t\\,dt \\\\
+          &= \\left[\\frac{1}{2}e^t(\\sin t - \\cos t)\\right]_0^\\pi \\\\
+          &= \\frac{1}{2}e^\\pi(0 - (-1)) - \\frac{1}{2}e^0(0 - 1) = \\mathbf{\\frac{e^\\pi + 1}{2}}.
+          \\end{aligned}$$</p>
+        `,
+        markingScheme: [
+          ['(a) First IBP step on $\\int e^t\\sin t\\,dt$', '1M'],
+          ['Second IBP step recovering $-I$', '1M'],
+          ['$\\dfrac{1}{2}e^t(\\sin t - \\cos t) + C$', '1A'],
+          ['(b) Substitution $t = \\ln x \\implies dx = e^t\\,dt$ and changing limits to $0, \\pi$', '2M'],
+          ['Evaluating definite integral at $0$ and $\\pi$', '1M'],
+          ['$\\dfrac{e^\\pi + 1}{2}$', '1A']
+        ]
+      },
+      {
+        year: 'HKDSE M2 2025–2026 Style Section B Q11',
+        marks: '8 Marks',
+        topic: 'Reduction Formula + Area Under Curve ($I_n = \\int_0^1 x^n e^{-x}\\,dx$)',
+        q: 'For each non-negative integer $n$, define $I_n = \\displaystyle \\int_0^1 x^n e^{-x}\\,dx$.<br/>(a) Prove that $I_n = n I_{n-1} - \\dfrac{1}{e}$ for all integers $n \\ge 1$.<br/>(b) Find the exact value of $\\displaystyle \\int_0^1 (x^3 - 2x + 1)e^{-x}\\,dx$.',
+        hint: '(a) Set $u = x^n$ and $dv = e^{-x}\\,dx \\implies v = -e^{-x}$.<br/>(b) Express the integral as $I_3 - 2I_1 + I_0$, where $I_0 = \\int_0^1 e^{-x}\\,dx = 1 - \\frac{1}{e}$.',
+        solution: `
+          <p><strong>(a)</strong> For $n \\ge 1$, let $u = x^n$ and $dv = e^{-x}\\,dx$. Then $du = n x^{n-1}\\,dx$ and $v = -e^{-x}$.
+          $$\\begin{aligned}
+          I_n &= \\Big[-x^n e^{-x}\\Big]_0^1 + n\\int_0^1 x^{n-1} e^{-x}\\,dx \\\\
+          &= (-1^n e^{-1} - 0) + n I_{n-1} = \\mathbf{n I_{n-1} - \\frac{1}{e}}.
+          \\end{aligned}$$</p>
+          <p><strong>(b)</strong> First compute $I_0, I_1, I_2, I_3$:<br/>
+          $I_0 = \\int_0^1 e^{-x}\\,dx = \\big[-e^{-x}\\big]_0^1 = 1 - \\dfrac{1}{e}$.<br/>
+          $I_1 = 1\\cdot I_0 - \\dfrac{1}{e} = 1 - \\dfrac{2}{e}$.<br/>
+          $I_2 = 2\\cdot I_1 - \\dfrac{1}{e} = 2 - \\dfrac{5}{e}$.<br/>
+          $I_3 = 3\\cdot I_2 - \\dfrac{1}{e} = 6 - \\dfrac{16}{e}$.<br/>
+          Therefore:
+          $$\\int_0^1 (x^3 - 2x + 1)e^{-x}\\,dx = I_3 - 2I_1 + I_0 = \\left(6 - \\frac{16}{e}\\right) - 2\\left(1 - \\frac{2}{e}\\right) + \\left(1 - \\frac{1}{e}\\right) = \\mathbf{5 - \\frac{13}{e}}.$$</p>
+        `,
+        markingScheme: [
+          ['(a) Applying IBP with $u = x^n$ and $dv = e^{-x}\\,dx$', '1M'],
+          ['Evaluating boundary term $-e^{-1}$ and completing proof $I_n = n I_{n-1} - \\frac{1}{e}$', '2A'],
+          ['(b) Computing $I_0 = 1 - \\frac{1}{e}$ and $I_1 = 1 - \\frac{2}{e}$', '2M'],
+          ['Computing $I_2 = 2 - \\frac{5}{e}$ and $I_3 = 6 - \\frac{16}{e}$', '2M'],
+          ['$5 - \\dfrac{13}{e}$', '1A']
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 10. CHAPTER 05: HKAL & HKDSE M2 RAPID-DRILL & PAST PAPER MCQs (20 MCQs)
+    // -------------------------------------------------------------------------
+    const dsePaper2MCQs = [
+      {
+        id: 'm2_mc_1',
+        tag: 'HKAL 1997 Drill Q1',
+        q: 'Which of the following is equal to $\\int x e^{3x}\\,dx$?',
+        options: [
+          '$\\dfrac{1}{3}x e^{3x} - \\dfrac{1}{9}e^{3x} + C$',
+          '$\\dfrac{1}{3}x e^{3x} + \\dfrac{1}{9}e^{3x} + C$',
+          '$3x e^{3x} - 9e^{3x} + C$',
+          '$\\dfrac{1}{3}x e^{3x} - \\dfrac{1}{3}e^{3x} + C$'
+        ],
+        ans: 0,
+        hint: 'Set $u = x$ and $dv = e^{3x}\\,dx \\implies v = \\frac{1}{3}e^{3x}$.',
+        exploration: '$\\int x e^{3x}\\,dx = \\frac{1}{3}x e^{3x} - \\int \\frac{1}{3}e^{3x}\\,dx = \\frac{1}{3}x e^{3x} - \\frac{1}{9}e^{3x} + C$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_2',
+        tag: 'HKAL 1999 Drill Q2',
+        q: 'Evaluate $\\int_1^e \\ln x\\,dx$.',
+        options: ['$1$', '$e - 1$', '$e$', '$0$'],
+        ans: 0,
+        hint: 'Use $\\int \\ln x\\,dx = x\\ln x - x + C$.',
+        exploration: '$\\big[x\\ln x - x\\big]_1^e = (e\\cdot 1 - e) - (0 - 1) = 0 - (-1) = 1$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_3',
+        tag: 'HKAL 2001 Drill Q3',
+        q: 'Find $\\int x \\sec^2 x\\,dx$.',
+        options: [
+          '$x\\tan x + \\ln|\\cos x| + C$',
+          '$x\\tan x - \\ln|\\cos x| + C$',
+          '$x\\tan x + \\sec x + C$',
+          '$\\dfrac{1}{2}x^2\\tan x + C$'
+        ],
+        ans: 0,
+        hint: 'Set $u = x$ and $dv = \\sec^2 x\\,dx \\implies v = \\tan x$, then recall $\\int \\tan x\\,dx = -\\ln|\\cos x| + C$.',
+        exploration: '$\\int x\\sec^2 x\\,dx = x\\tan x - \\int \\tan x\\,dx = x\\tan x + \\ln|\\cos x| + C$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_4',
+        tag: 'HKAL 2004 Drill Q4',
+        q: 'If $\\int x^2 e^x\\,dx = e^x(x^2 + ax + b) + C$, then $(a, b) =$',
+        options: ['$(-2, 2)$', '$(2, 2)$', '$(-2, -2)$', '$(2, -2)$'],
+        ans: 0,
+        hint: 'Differentiate $e^x(x^2 + ax + b)$ and compare coefficients with $x^2 e^x$.',
+        exploration: '$\\frac{d}{dx}[e^x(x^2+ax+b)] = e^x[x^2 + (a+2)x + (a+b)] = x^2 e^x \\implies a = -2, b = 2$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_5',
+        tag: 'HKAL 2006 Drill Q5',
+        q: 'Evaluate $\\int_0^{\\pi/2} x \\cos x\\,dx$.',
+        options: ['$\\dfrac{\\pi}{2} - 1$', '$\\dfrac{\\pi}{2} + 1$', '$1 - \\dfrac{\\pi}{2}$', '$\\dfrac{\\pi}{2}$'],
+        ans: 0,
+        hint: 'Set $u = x$ and $dv = \\cos x\\,dx \\implies v = \\sin x$.',
+        exploration: '$\\big[x\\sin x\\big]_0^{\\pi/2} - \\int_0^{\\pi/2} \\sin x\\,dx = \\frac{\\pi}{2} - \\big[-\\cos x\\big]_0^{\\pi/2} = \\frac{\\pi}{2} - 1$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_6',
+        tag: 'HKAL 2009 Drill Q6',
+        q: 'Find $\\int \\dfrac{\\ln x}{x^3}\\,dx$.',
+        options: [
+          '$-\\dfrac{2\\ln x + 1}{4x^2} + C$',
+          '$-\\dfrac{\\ln x + 1}{2x^2} + C$',
+          '$\\dfrac{2\\ln x - 1}{4x^2} + C$',
+          '$-\\dfrac{\\ln x}{2x^2} + C$'
+        ],
+        ans: 0,
+        hint: 'Let $u = \\ln x$ and $dv = x^{-3}\\,dx \\implies v = -\\frac{1}{2}x^{-2}$.',
+        exploration: '$-\\frac{\\ln x}{2x^2} + \\frac{1}{2}\\int x^{-3}\\,dx = -\\frac{\\ln x}{2x^2} - \\frac{1}{4x^2} + C = -\\frac{2\\ln x + 1}{4x^2} + C$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_7',
+        tag: 'HKAL 2011 Drill Q7',
+        q: 'Which substitution transforms $\\int e^{\\sqrt{2x+1}}\\,dx$ directly into an algebraic-exponential product suitable for integration by parts?',
+        options: [
+          '$t = \\sqrt{2x+1}$',
+          '$t = e^x$',
+          '$t = 2x + 1$',
+          '$t = \\ln x$'
+        ],
+        ans: 0,
+        hint: 'If $t = \\sqrt{2x+1}$, then $t^2 = 2x + 1 \\implies dx = t\\,dt$.',
+        exploration: 'With $t = \\sqrt{2x+1}$, $dx = t\\,dt$, so the integral becomes $\\int t e^t\\,dt$, ready for single-step IBP. (`1A`)'
+      },
+      {
+        id: 'm2_mc_8',
+        tag: 'HKDSE M2 2012 Drill Q8',
+        q: 'Evaluate $\\int_1^e x \\ln x\\,dx$.',
+        options: [
+          '$\\dfrac{e^2 + 1}{4}$',
+          '$\\dfrac{e^2 - 1}{4}$',
+          '$\\dfrac{e^2 + 1}{2}$',
+          '$\\dfrac{e^2 - 1}{2}$'
+        ],
+        ans: 0,
+        hint: 'Set $u = \\ln x$ and $dv = x\\,dx \\implies v = \\frac{1}{2}x^2$.',
+        exploration: '$\\big[\\frac{1}{2}x^2\\ln x\\big]_1^e - \\int_1^e \\frac{1}{2}x\\,dx = \\frac{1}{2}e^2 - \\frac{1}{4}(e^2 - 1) = \\frac{e^2 + 1}{4}$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_9',
+        tag: 'HKDSE M2 2014 Drill Q9',
+        q: 'Let $f(x)$ be a twice-differentiable function with $f(0) = 1$, $f(2) = 5$, and $f\'(2) = 3$. Evaluate $\\int_0^2 x f\'\'(x)\\,dx$.',
+        options: ['$2$', '$6$', '$4$', '$10$'],
+        ans: 0,
+        hint: 'Apply IBP with $u = x$ and $dv = f\'\'(x)\\,dx \\implies v = f\'(x)$.',
+        exploration: '$\\int_0^2 x f\'\'(x)\\,dx = \\big[x f\'(x)\\big]_0^2 - \\int_0^2 f\'(x)\\,dx = 2f\'(2) - (f(2) - f(0)) = 2(3) - (5 - 1) = 2$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_10',
+        tag: 'HKDSE M2 2015 Drill Q10',
+        q: 'Find $\\int e^{2x} \\sin x\\,dx$.',
+        options: [
+          '$\\dfrac{1}{5}e^{2x}(2\\sin x - \\cos x) + C$',
+          '$\\dfrac{1}{5}e^{2x}(2\\sin x + \\cos x) + C$',
+          '$\\dfrac{1}{5}e^{2x}(\\sin x - 2\\cos x) + C$',
+          '$\\dfrac{1}{3}e^{2x}(2\\sin x - \\cos x) + C$'
+        ],
+        ans: 0,
+        hint: 'Use $\\int e^{ax}\\sin bx\\,dx = \\frac{e^{ax}(a\\sin bx - b\\cos bx)}{a^2+b^2} + C$ with $a = 2, b = 1$.',
+        exploration: 'Substituting $a = 2, b = 1$ gives $\\frac{e^{2x}(2\\sin x - \\cos x)}{2^2+1^2} + C = \\frac{1}{5}e^{2x}(2\\sin x - \\cos x) + C$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_11',
+        tag: 'HKDSE M2 2017 Drill Q11',
+        q: 'Evaluate $\\int_0^\\pi x \\sin x\\,dx$.',
+        options: ['$\\pi$', '$2\\pi$', '$0$', '$\\pi - 2$'],
+        ans: 0,
+        hint: 'Use $\\int x\\sin x\\,dx = -x\\cos x + \\sin x + C$.',
+        exploration: '$\\big[-x\\cos x + \\sin x\\big]_0^\\pi = (-\\pi(-1) + 0) - (0 + 0) = \\pi$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_12',
+        tag: 'HKDSE M2 2018 Drill Q12',
+        q: 'Let $I_n = \\int_0^{\\pi/2} \\sin^n x\\,dx$ for $n \\ge 0$. What is the value of $\\dfrac{I_6}{I_4}$?',
+        options: ['$\\dfrac{5}{6}$', '$\\dfrac{3}{4}$', '$\\dfrac{4}{5}$', '$\\dfrac{6}{7}$'],
+        ans: 0,
+        hint: 'Recall the Wallis reduction relation $n I_n = (n - 1) I_{n-2}$.',
+        exploration: 'Setting $n = 6$ in $n I_n = (n - 1)I_{n-2}$ directly gives $6 I_6 = 5 I_4 \\implies \\frac{I_6}{I_4} = \\frac{5}{6}$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_13',
+        tag: 'HKDSE M2 2020 Drill Q13',
+        q: 'Find $\\int \\ln(2x)\\,dx$ ($x &gt; 0$).',
+        options: [
+          '$x\\ln(2x) - x + C$',
+          '$x\\ln(2x) - 2x + C$',
+          '$2x\\ln(2x) - x + C$',
+          '$\\dfrac{1}{2x} + C$'
+        ],
+        ans: 0,
+        hint: 'Set $u = \\ln(2x)$ and $dv = 1\\,dx$. Note that $\\frac{d}{dx}[\\ln(2x)] = \\frac{2}{2x} = \\frac{1}{x}$.',
+        exploration: '$\\int \\ln(2x)\\,dx = x\\ln(2x) - \\int x \\cdot \\frac{1}{x}\\,dx = x\\ln(2x) - x + C$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_14',
+        tag: 'HKDSE M2 2021 Drill Q14',
+        q: 'Evaluate $\\int_0^1 (1 - x) e^x\\,dx$.',
+        options: ['$e - 2$', '$2 - e$', '$e - 1$', '$1$'],
+        ans: 0,
+        hint: 'Split as $\\int_0^1 e^x\\,dx - \\int_0^1 x e^x\\,dx$, where $\\int_0^1 x e^x\\,dx = 1$.',
+        exploration: '$\\int_0^1 e^x\\,dx - \\int_0^1 x e^x\\,dx = (e - 1) - 1 = e - 2$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_15',
+        tag: 'HKDSE M2 2022 Drill Q15',
+        q: 'If $\\int x \\cos(3x)\\,dx = A x \\sin(3x) + B \\cos(3x) + C$, find $A + B$.',
+        options: ['$\\dfrac{4}{9}$', '$\\dfrac{2}{9}$', '$\\dfrac{1}{3}$', '$\\dfrac{10}{9}$'],
+        ans: 0,
+        hint: 'Evaluate $\\int x\\cos(3x)\\,dx = \\frac{1}{3}x\\sin(3x) + \\frac{1}{9}\\cos(3x) + C$.',
+        exploration: '$A = \\frac{1}{3}$ and $B = \\frac{1}{9}$, so $A + B = \\frac{3}{9} + \\frac{1}{9} = \\frac{4}{9}$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_16',
+        tag: 'HKDSE M2 2023 Drill Q16',
+        q: 'Evaluate $\\int_1^{e^2} \\dfrac{\\ln x}{\\sqrt{x}}\\,dx$.',
+        options: ['$4$', '$2e - 4$', '$4e - 4$', '$2$'],
+        ans: 0,
+        hint: 'Set $u = \\ln x$ and $dv = x^{-1/2}\\,dx \\implies v = 2x^{1/2}$.',
+        exploration: '$\\big[2\\sqrt{x}\\ln x\\big]_1^{e^2} - \\int_1^{e^2} 2x^{-1/2}\\,dx = 2e(2) - 0 - \\big[4\\sqrt{x}\\big]_1^{e^2} = 4e - 4(e - 1) = 4$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_17',
+        tag: 'HKDSE M2 2024 Drill Q17',
+        q: 'Let $g(x)$ be continuous with $\\int_0^4 g(x)\\,dx = 10$ and $G(x) = \\int_0^x g(t)\\,dt$. Evaluate $\\int_0^4 x g(x)\\,dx$ if $\\int_0^4 G(x)\\,dx = 14$.',
+        options: ['$26$', '$40$', '$14$', '$54$'],
+        ans: 0,
+        hint: 'Note $G\'(x) = g(x)$, $G(0) = 0$, and $G(4) = 10$. Apply IBP with $u = x$ and $dv = G\'(x)\\,dx$.',
+        exploration: '$\\int_0^4 x G\'(x)\\,dx = \\big[x G(x)\\big]_0^4 - \\int_0^4 G(x)\\,dx = 4(10) - 0 - 14 = 26$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_18',
+        tag: 'HKDSE M2 2025 Drill Q18',
+        q: 'Find $\\int \\cos(\\ln x)\\,dx$ ($x &gt; 0$).',
+        options: [
+          '$\\dfrac{x}{2}\\big(\\cos(\\ln x) + \\sin(\\ln x)\\big) + C$',
+          '$\\dfrac{x}{2}\\big(\\cos(\\ln x) - \\sin(\\ln x)\\big) + C$',
+          '$x\\big(\\cos(\\ln x) + \\sin(\\ln x)\\big) + C$',
+          '$\\sin(\\ln x) + C$'
+        ],
+        ans: 0,
+        hint: 'Substitute $t = \\ln x$ ($x = e^t, dx = e^t\\,dt$) and use $\\int e^t\\cos t\\,dt = \\frac{1}{2}e^t(\\cos t + \\sin t) + C$.',
+        exploration: '$\\int \\cos(\\ln x)\\,dx = \\int e^t\\cos t\\,dt = \\frac{1}{2}e^t(\\cos t + \\sin t) + C = \\frac{x}{2}(\\cos(\\ln x) + \\sin(\\ln x)) + C$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_19',
+        tag: 'HKDSE M2 2026 Drill Q19',
+        q: 'Evaluate $\\int_0^{\\pi/4} x \\sec^2 x\\,dx$.',
+        options: [
+          '$\\dfrac{\\pi}{4} - \\dfrac{1}{2}\\ln 2$',
+          '$\\dfrac{\\pi}{4} + \\dfrac{1}{2}\\ln 2$',
+          '$\\dfrac{\\pi}{4} - \\ln 2$',
+          '$1 - \\dfrac{\\pi}{4}$'
+        ],
+        ans: 0,
+        hint: 'Use $\\int x\\sec^2 x\\,dx = x\\tan x + \\ln|\\cos x| + C$ and $\\cos(\\frac{\\pi}{4}) = \\frac{1}{\\sqrt{2}}$.',
+        exploration: '$\\big[x\\tan x + \\ln|\\cos x|\\big]_0^{\\pi/4} = \\frac{\\pi}{4}(1) + \\ln\\left(\\frac{1}{\\sqrt{2}}\\right) - 0 = \\frac{\\pi}{4} - \\frac{1}{2}\\ln 2$. (`1A`)'
+      },
+      {
+        id: 'm2_mc_20',
+        tag: 'HKDSE M2 2026 Drill Q20',
+        q: 'Suppose $I_n = \\int_0^1 x^n (1 - x)^3\\,dx$ for integers $n \\ge 0$. Using integration by parts once with $u = (1 - x)^3$ and $dv = x^n\\,dx$, express $I_n$ in terms of $I_{n+1}$ (or vice versa): $I_n =$',
+        options: [
+          '$\\dfrac{3}{n + 1}\\int_0^1 x^{n+1}(1 - x)^2\\,dx$',
+          '$-\\dfrac{3}{n + 1}\\int_0^1 x^{n+1}(1 - x)^2\\,dx$',
+          '$\\dfrac{n}{3}\\int_0^1 x^{n-1}(1 - x)^4\\,dx$',
+          '$\\dfrac{1}{n + 1} - \\dfrac{3}{n + 1}\\int_0^1 x^{n+1}(1 - x)^2\\,dx$'
+        ],
+        ans: 0,
+        hint: 'Note that the boundary term $\\left[\\frac{x^{n+1}(1-x)^3}{n+1}\\right]_0^1$ equals $0$ at both endpoints!',
+        exploration: '$I_n = \\left[\\frac{x^{n+1}(1-x)^3}{n+1}\\right]_0^1 - \\int_0^1 \\frac{x^{n+1}}{n+1} \\cdot (-3(1-x)^2)\\,dx = 0 + \\frac{3}{n+1}\\int_0^1 x^{n+1}(1-x)^2\\,dx$. (`1A`)'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 11. UNIFIED INTERACTIVE QUIZ STATE & RENDERING ENGINE
+    // -------------------------------------------------------------------------
+    const quizAnswersState = {};
+    const allQuizItems = [
+      ...labConceptQuizzes.lab1,
+      ...labConceptQuizzes.lab2,
+      ...labConceptQuizzes.lab3,
+      ...labConceptQuizzes.lab4,
+      ...dsePaper2MCQs
+    ];
+
+    function updateAllScoresUI() {
+      const total = allQuizItems.length; // 32 total MCQs (12 Lab Concept Check + 20 M2 Drill MC)
+      const correctCount = Object.values(quizAnswersState).filter(item => item.correct).length;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('globalScoreDisplay').textContent = `${correctCount} / ${total}`;
+      document.getElementById('globalPercentDisplay').textContent = `${pct}%`;
+      document.getElementById('globalScoreBar').style.width = `${pct}%`;
+
+      ['lab1', 'lab2', 'lab3', 'lab4'].forEach(labKey => {
+        const items = labConceptQuizzes[labKey];
+        const c = items.filter(q => quizAnswersState[q.id]?.correct).length;
+        const badge = document.getElementById(`scoreBadge_${labKey}`);
+        if (badge) badge.textContent = `${c} / ${items.length}`;
+      });
+
+      const dseCorrect = dsePaper2MCQs.filter(q => quizAnswersState[q.id]?.correct).length;
+      const dseBadge = document.getElementById('scoreBadge_dse_mc');
+      if (dseBadge) dseBadge.textContent = `${dseCorrect} / ${dsePaper2MCQs.length}`;
+    }
+
+    function renderMCQCard(qObj) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const state = quizAnswersState[qObj.id];
+      const optionsHtml = qObj.options.map((opt, idx) => {
+        let btnClass = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-400 dark:hover:border-brand-500 text-slate-700 dark:text-slate-200';
+        if (state) {
+          if (idx === qObj.ans) {
+            btnClass = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold';
+          } else if (idx === state.selected && !state.correct) {
+            btnClass = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 font-semibold';
+          } else {
+            btnClass = 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-400 dark:text-slate-500';
+          }
+        }
+        return `
+          <button type="button" onclick="handleQuizAnswer('${qObj.id}', ${idx})" class="w-full text-left px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${btnClass}">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-md text-xs font-mono font-bold shrink-0 mt-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const explorationHtml = state ? `
+        <div class="mt-2.5 rounded-2xl p-3.5 text-xs sm:text-sm border ${state.correct ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-100' : 'bg-rose-50/80 border-rose-200 text-rose-950 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-100'} space-y-1">
+          <div class="font-extrabold">${state.correct ? '✅ Correct! Full Solution & Marking Scheme:' : `❌ Incorrect (Correct: ${letters[qObj.ans]}). Full Solution & Marking Scheme:`}</div>
+          <div class="leading-relaxed">${qObj.exploration}</div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/60 dark:text-brand-300">${qObj.tag}</span>
+            ${state ? `<span class="text-xs font-bold ${state.correct ? 'text-emerald-600' : 'text-rose-600'}">${state.correct ? '+1 Mark (1A)' : '0 Marks'}</span>` : ''}
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">${qObj.q}</div>
+          <details class="rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50 px-3 py-1.5 text-xs">
+            <summary class="cursor-pointer font-bold text-amber-800 dark:text-amber-300 flex items-center justify-between">
+              <span>💡 Hint (Click to reveal)</span>
+              <span class="font-mono text-[10px]">Step Hint</span>
+            </summary>
+            <p class="mt-1 text-slate-700 dark:text-slate-300">${qObj.hint}</p>
+          </details>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
+          ${explorationHtml}
+        </div>
+      `;
+    }
+
+    function renderAllQuizzes() {
+      ['lab1', 'lab2', 'lab3', 'lab4'].forEach(labKey => {
+        const el = document.getElementById(`quizContainer_${labKey}`);
+        if (el) el.innerHTML = labConceptQuizzes[labKey].map(renderMCQCard).join('');
+      });
+
+      const dse2El = document.getElementById('dsePaper2Container');
+      if (dse2El) dse2El.innerHTML = dsePaper2MCQs.map(renderMCQCard).join('');
+
+      typesetMath();
+    }
+
+    window.handleQuizAnswer = function(qId, selectedIdx) {
+      const targetQ = allQuizItems.find(item => item.id === qId);
+      if (!targetQ) return;
+      quizAnswersState[qId] = {
+        selected: selectedIdx,
+        correct: selectedIdx === targetQ.ans
+      };
+      renderAllQuizzes();
+      updateAllScoresUI();
+    };
+
+    document.getElementById('resetAllQuizzesBtn').addEventListener('click', () => {
+      Object.keys(quizAnswersState).forEach(k => delete quizAnswersState[k]);
+      renderAllQuizzes();
+      updateAllScoresUI();
+    });
+
+    // -------------------------------------------------------------------------
+    // 12. RENDER GRADED EXAMPLES (CH 03) & PAPER 1 CONVENTIONAL BANK (CH 04)
+    // -------------------------------------------------------------------------
+    function renderStructuredProblemCard(item, badgeColorClass) {
+      const msRows = item.markingScheme.map(([desc, mark]) => `
+        <tr class="border-b border-slate-200/70 dark:border-slate-800/70 last:border-none">
+          <td class="py-1.5 pr-3 text-slate-700 dark:text-slate-300">${desc}</td>
+          <td class="py-1.5 pl-2 text-right font-mono font-bold text-brand-600 dark:text-brand-400 whitespace-nowrap">${mark}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <article class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-xl text-xs font-extrabold ${badgeColorClass}">${item.year || item.level}</span>
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${item.marks} • ${item.topic || item.title}</span>
+          </div>
+
+          <div class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">${item.problem || item.q}</div>
+
+          <!-- Collapsible Hint -->
+          <details class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50 px-4 py-2.5 text-xs sm:text-sm">
+            <summary class="cursor-pointer font-bold text-amber-800 dark:text-amber-300 flex items-center justify-between">
+              <span>💡 Hint (Click to expand)</span>
+              <span class="font-mono text-xs">Hint</span>
+            </summary>
+            <p class="mt-2 text-slate-700 dark:text-slate-300 leading-relaxed">${item.hint}</p>
+          </details>
+
+          <!-- Collapsible Full Solution & Official Marking Scheme -->
+          <details class="rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 px-4 py-3 text-xs sm:text-sm">
+            <summary class="cursor-pointer font-extrabold text-brand-700 dark:text-brand-400 flex items-center justify-between">
+              <span>📖 Full Step-by-Step Solution &amp; Marking Scheme (Click to reveal)</span>
+              <span class="font-mono text-xs">Solution + MS</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+              <div class="space-y-2 text-slate-700 dark:text-slate-300 leading-relaxed">${item.solution}</div>
+              <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">Official-Style HKDSE M2 Marking Scheme</div>
+                <table class="w-full text-xs">
+                  <tbody>${msRows}</tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </article>
+      `;
+    }
+
+    function renderChapter03And04() {
+      const ch3El = document.getElementById('gradedExercisesContainer');
+      if (ch3El) {
+        ch3El.innerHTML = gradedExercises.map(item =>
+          renderStructuredProblemCard(item, 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300')
+        ).join('');
+      }
+
+      const ch4El = document.getElementById('dsePaper1Container');
+      if (ch4El) {
+        ch4El.innerHTML = dsePaper1Questions.map(item =>
+          renderStructuredProblemCard(item, 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300')
+        ).join('');
+      }
+
+      typesetMath();
+    }
+
+    // -------------------------------------------------------------------------
+    // 13. INITIALIZE ALL COMPONENTS ON LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLab1();
+      updateLab2();
+      updateLab3();
+      updateLab4();
+      renderAllQuizzes();
+      updateAllScoresUI();
+      renderChapter03And04();
+      typesetMath();
+    });
+  </script>
+</body>
+</html>
